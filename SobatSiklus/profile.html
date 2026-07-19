@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Profil Pengguna | MonitorHaid</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/profile.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!--=========================
+        SIDEBAR
+==========================-->
+
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-droplet"></i>
+
+        <h2>MonitorHaid</h2>
+      </div>
+
+      <div class="user-profile">
+        <img src="assets/profile.png" />
+
+        <h3>Lala Marwiyah</h3>
+
+        <p>Mahasiswa</p>
+      </div>
+
+      <ul>
+        <li>
+          <a href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+          </a>
+        </li>
+
+        <li class="active">
+          <a href="profile.html">
+            <i class="fa-solid fa-user"></i>
+
+            Profile
+          </a>
+        </li>
+
+        <li>
+          <a href="kalender.html">
+            <i class="fa-solid fa-calendar-days"></i>
+
+            Kalender
+          </a>
+        </li>
+
+        <li>
+          <a href="artikel.html">
+            <i class="fa-solid fa-book-open"></i>
+
+            Artikel
+          </a>
+        </li>
+
+        <li>
+          <a href="setting.html">
+            <i class="fa-solid fa-gear"></i>
+
+            Setting
+          </a>
+        </li>
+
+        <li>
+          <a href="logout.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!--=========================
+        MAIN CONTENT
+==========================-->
+
+    <div class="content">
+      <!--=========================
+        HEADER
+==========================-->
+
+      <header>
+        <div>
+          <h1>Profil Pengguna</h1>
+
+          <p>Kelola informasi akun dan kesehatan Anda.</p>
+        </div>
+
+        <div class="header-right">
+          <i class="fa-regular fa-bell"></i>
+
+          <div class="header-user">
+            <img src="assets/profile.png" />
+
+            <span>Lala Marwiyah</span>
+          </div>
+        </div>
+      </header>
+
+      <!--=========================
+        BREADCRUMB
+==========================-->
+
+      <div class="breadcrumb">
+        Dashboard >
+
+        <span>Profil Pengguna</span>
+      </div>
+
+      <!--=========================
+        GRID
+==========================-->
+
+      <div class="profile-grid">
+        <!--=========================
+    INFORMASI AKUN
+==========================-->
+
+        <div class="card account-card">
+          <h2>
+            <i class="fa-regular fa-user"></i>
+
+            Informasi Akun
+          </h2>
+
+          <img src="assets/profile.png" />
+
+          <h3>Lala Marwiyah</h3>
+
+          <p>Mahasiswa</p>
+
+          <div class="info">
+            <label>Username</label>
+
+            <span>lala</span>
+          </div>
+
+          <div class="info">
+            <label>Email</label>
+
+            <span>lala@gmail.com</span>
+          </div>
+
+          <div class="info">
+            <label>Tanggal Bergabung</label>
+
+            <span>12 Juni 2026</span>
+          </div>
+
+          <div class="info">
+            <label>Login Terakhir</label>
+
+            <span>Hari ini, 08:45</span>
+          </div>
+
+          <button>Edit Profil</button>
+        </div>
+
+        <!--=========================
+    INFORMASI KESEHATAN
+==========================-->
+
+        <div class="card health-card">
+          <h2>
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            Informasi Kesehatan
+          </h2>
+
+          <div class="info">
+            <label>Umur</label>
+
+            <span>21 Tahun</span>
+          </div>
+
+          <div class="info">
+            <label>Siklus Haid</label>
+
+            <span>28 Hari</span>
+          </div>
+
+          <div class="info">
+            <label>Durasi Haid</label>
+
+            <span>5 Hari</span>
+          </div>
+
+          <div class="info">
+            <label>Haid Terakhir</label>
+
+            <span>10 Juni 2026</span>
+          </div>
+
+          <div class="info">
+            <label>Masa Subur</label>
+
+            <span>20 Juni 2026</span>
+          </div>
+
+          <div class="info">
+            <label>Ovulasi</label>
+
+            <span>23 Juni 2026</span>
+          </div>
+
+          <button>Lihat Kalender</button>
+        </div>
+
+        <!--=========================
+    STATISTIK
+==========================-->
+
+        <div class="card statistics-card">
+          <h2>
+            <i class="fa-solid fa-chart-column"></i>
+
+            Statistik
+          </h2>
+
+          <div class="stat">
+            <i class="fa-solid fa-calendar"></i>
+
+            <p>Total Pencatatan</p>
+
+            <h3>15 Kali</h3>
+          </div>
+
+          <div class="stat">
+            <i class="fa-solid fa-book-open"></i>
+
+            <p>Artikel Dibaca</p>
+
+            <h3>27 Artikel</h3>
+          </div>
+
+          <div class="stat">
+            <i class="fa-solid fa-check"></i>
+
+            <p>Prediksi Akurat</p>
+
+            <h3>95%</h3>
+          </div>
+
+          <div class="stat">
+            <i class="fa-solid fa-right-to-bracket"></i>
+
+            <p>Total Login</p>
+
+            <h3>48 Kali</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-grid-bottom">
+        <div class="card edit-card">
+          <h2>
+            <i class="fa-solid fa-user-pen"></i>
+
+            Edit Profil
+          </h2>
+
+          <div class="edit-container">
+            <div class="photo-section">
+              <img
+                id="previewImage"
+                src="assets/profile.png"
+                alt="Preview Profil"
+              />
+
+              <label class="upload-btn" for="photoInput">
+                <i class="fa-solid fa-upload"></i>
+                Upload Foto
+              </label>
+              <input type="file" id="photoInput" accept="image/*" hidden />
+
+              <small
+                >Unggah foto profil baru untuk memperbarui identitas
+                Anda.</small
+              >
+            </div>
+
+            <form id="profileForm">
+              <div class="input-group">
+                <label for="fullName">Nama Lengkap</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  placeholder="Nama Lengkap"
+                  value="Lala Marwiyah"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="usernameProfile">Username</label>
+                <input
+                  type="text"
+                  id="usernameProfile"
+                  placeholder="Username"
+                  value="lala"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="emailProfile">Email</label>
+                <input
+                  type="email"
+                  id="emailProfile"
+                  placeholder="Email"
+                  value="lala@gmail.com"
+                  required
+                />
+              </div>
+
+              <div class="input-group">
+                <label for="phone">Nomor HP</label>
+                <input type="tel" id="phone" placeholder="081234567890" />
+              </div>
+
+              <button type="submit">Simpan Perubahan</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card password-card">
+          <h2>
+            <i class="fa-solid fa-lock"></i>
+
+            Ganti Password
+          </h2>
+
+          <form id="passwordForm">
+            <div class="input-group password-wrapper">
+              <label for="oldPassword">Password Lama</label>
+              <input
+                type="password"
+                id="oldPassword"
+                placeholder="Masukkan password lama"
+                required
+              />
+            </div>
+
+            <div class="input-group password-wrapper">
+              <label for="newPassword">Password Baru</label>
+              <input
+                type="password"
+                id="newPassword"
+                placeholder="Masukkan password baru"
+                required
+              />
+            </div>
+
+            <div class="input-group password-wrapper">
+              <label for="confirmPassword">Konfirmasi Password</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Ulangi password baru"
+                required
+              />
+            </div>
+
+            <button type="submit">Ganti Password</button>
+          </form>
+        </div>
+
+        <div class="card activity-card">
+          <h2>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+
+            Aktivitas Terbaru
+          </h2>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <i class="fa-solid fa-check"></i>
+              <div>
+                <h4>Catatan haid ditambahkan</h4>
+                <small>2 jam yang lalu</small>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <i class="fa-solid fa-bell"></i>
+              <div>
+                <h4>Notifikasi masa subur</h4>
+                <small>Kemarin</small>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <i class="fa-solid fa-heart"></i>
+              <div>
+                <h4>Analisis siklus diperbarui</h4>
+                <small>3 hari lalu</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="profile.js"></script>
+  </body>
+</html>
