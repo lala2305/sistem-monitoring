@@ -31,8 +31,8 @@ const defaultCycleHistory = [
   { start: "2026-04-24", length: 28, period: 5 },
   { start: "2026-05-22", length: 28, period: 5, istihadho: ["2026-06-08"] },
 ];
-const cycleHistory = JSON.parse(localStorage.getItem("cycleHistory") || JSON.stringify(defaultCycleHistory));
-const diary = JSON.parse(localStorage.getItem("menstruationDiary") || "{}");
+const cycleHistory = getStoredJSON("cycleHistory", defaultCycleHistory);
+const diary = getStoredJSON("menstruationDiary", {});
 function formatDate(value, month, day) {
   if (value instanceof Date) {
     return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`;
@@ -208,7 +208,7 @@ function saveDiary() {
     symptoms: getSymptoms(),
     savedAt: new Date().toISOString(),
   };
-  localStorage.setItem("menstruationDiary", JSON.stringify(diary));
+  setStoredJSON("menstruationDiary", diary);
   renderHistory();
   showToast("Catatan harian berhasil disimpan.");
 }
@@ -229,20 +229,9 @@ function updateSummary() {
   summaryCycleDay.textContent = cycleDay ? `Hari ke-${cycleDay}` : "-";
   summaryPhase.textContent = phase.name;
   summaryStatus.textContent = phase.description;
-  summaryNextPeriod.textContent = next.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  summaryNextPeriod.textContent = formatIndonesianDate(next, { day: "numeric", month: "long", year: "numeric" });
   averageCycleLabel.textContent = `${averageCycle()} hari`;
   averagePeriodLabel.textContent = `${averagePeriod()} hari`;
-}
-function showToast(message) {
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  toast.textContent = message;
-  document.body.appendChild(toast);
-  requestAnimationFrame(() => toast.classList.add("show"));
-  setTimeout(() => {
-    toast.classList.remove("show");
-    toast.addEventListener("transitionend", () => toast.remove(), { once: true });
-  }, 2500);
 }
 function handleHistoryClick(event) {
   const button = event.target.closest("button");
@@ -254,7 +243,7 @@ function handleHistoryClick(event) {
   }
   if (button.dataset.action === "delete") {
     delete diary[date];
-    localStorage.setItem("menstruationDiary", JSON.stringify(diary));
+    setStoredJSON("menstruationDiary", diary);
     renderHistory();
     showToast(`Catatan ${date} dihapus.`);
   }
@@ -302,7 +291,7 @@ saveSymptoms.addEventListener("click", () => {
   if (!selectedDate) selectedDate = formatDate(today);
   diary[selectedDate] = diary[selectedDate] || {};
   diary[selectedDate].symptoms = getSymptoms();
-  localStorage.setItem("menstruationDiary", JSON.stringify(diary));
+  setStoredJSON("menstruationDiary", diary);
   renderHistory();
   showToast("Gejala berhasil disimpan.");
 });

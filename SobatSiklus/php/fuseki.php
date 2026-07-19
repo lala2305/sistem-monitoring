@@ -4,47 +4,19 @@ require_once "config.php";
 
 class Fuseki{
 
-    public function query($sparql){
+    private function request($url,$fields,$headers=[]){
 
         $ch=curl_init();
 
-        curl_setopt($ch,CURLOPT_URL,QUERY_ENDPOINT);
+        curl_setopt($ch,CURLOPT_URL,$url);
 
         curl_setopt($ch,CURLOPT_POST,true);
 
-        curl_setopt($ch,CURLOPT_POSTFIELDS,http_build_query([
-            "query"=>$sparql
-        ]));
+        curl_setopt($ch,CURLOPT_POSTFIELDS,http_build_query($fields));
 
-        curl_setopt($ch,CURLOPT_HTTPHEADER,[
-            "Accept: application/sparql-results+json"
-        ]);
-
-        curl_setopt($ch,CURLOPT_RETURNTRANSFER,true);
-
-        $result=curl_exec($ch);
-
-        if(curl_errno($ch)){
-            throw new Exception(curl_error($ch));
+        if(!empty($headers)){
+            curl_setopt($ch,CURLOPT_HTTPHEADER,$headers);
         }
-
-        curl_close($ch);
-
-        return json_decode($result,true);
-
-    }
-
-    public function update($sparql){
-
-        $ch=curl_init();
-
-        curl_setopt($ch,CURLOPT_URL,UPDATE_ENDPOINT);
-
-        curl_setopt($ch,CURLOPT_POST,true);
-
-        curl_setopt($ch,CURLOPT_POSTFIELDS,http_build_query([
-            "update"=>$sparql
-        ]));
 
         curl_setopt($ch,CURLOPT_RETURNTRANSFER,true);
 
@@ -57,6 +29,21 @@ class Fuseki{
         curl_close($ch);
 
         return $result;
+    }
+
+    public function query($sparql){
+
+        $result=$this->request(QUERY_ENDPOINT,["query"=>$sparql],[
+            "Accept: application/sparql-results+json"
+        ]);
+
+        return json_decode($result,true);
+
+    }
+
+    public function update($sparql){
+
+        return $this->request(UPDATE_ENDPOINT,["update"=>$sparql]);
     }
 }
 ?>

@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const recoverForm = document.getElementById("recoverForm");
   const closeBtn = document.querySelector(".close");
-  const inputs = document.querySelectorAll(".input-box input");
 
   if (recoverForm) {
     recoverForm.addEventListener("submit", function (e) {
@@ -20,57 +19,32 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
+      if (!validateEmail(email)) {
         alert("Format email tidak valid!");
         return;
       }
 
       const btn = document.querySelector(".recover-btn");
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = "Recovering...";
-      }
+      setButtonLoading(btn, "Recovering...");
 
       setTimeout(function () {
         alert(
           "Jika username dan email sesuai, link reset password akan dikirim ke email Anda.",
         );
 
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = "Recover";
-        }
+        resetButton(btn, "Recover");
 
         recoverForm.reset();
         document.getElementById("username")?.focus();
       }, 2000);
     });
 
-    document.addEventListener("keypress", function (e) {
-      if (e.key === "Enter") {
-        recoverForm.requestSubmit();
-      }
-    });
+    submitFormOnEnter(recoverForm);
 
     document.getElementById("username")?.focus();
   }
 
-  if (closeBtn) {
-    closeBtn.addEventListener("click", function () {
-      if (confirm("Kembali ke halaman Login?")) {
-        window.location.href = "index.html";
-      }
-    });
-  }
+  bindConfirmRedirect(closeBtn, "Kembali ke halaman Login?", "index.html");
 
-  inputs.forEach((input) => {
-    input.addEventListener("focus", function () {
-      this.parentElement.style.boxShadow = "0 0 18px rgba(255,20,147,.6)";
-    });
-
-    input.addEventListener("blur", function () {
-      this.parentElement.style.boxShadow = "none";
-    });
-  });
+  initInputGlow(".input-box input", "0 0 18px rgba(255,20,147,.6)");
 });

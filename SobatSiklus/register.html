@@ -87,6 +87,7 @@
       </div>
     </div>
 
+    <script src="utils.js"></script>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
         const form = document.getElementById("registerForm");
@@ -106,7 +107,7 @@
               return;
             }
 
-            const users = JSON.parse(localStorage.getItem("users") || "[]");
+            const users = getStoredJSON("users", []);
             const alreadyExists = users.some(
               (user) =>
                 user.username.toLowerCase() === username.toLowerCase() ||
@@ -119,7 +120,7 @@
             }
 
             users.push({ fullName, email, username, birthDate, password });
-            localStorage.setItem("users", JSON.stringify(users));
+            setStoredJSON("users", users);
             localStorage.setItem("username", username);
 
             alert("Akun berhasil dibuat!");

@@ -44,31 +44,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  if (closeBtn) {
-    closeBtn.addEventListener("click", function () {
-      if (confirm("Apakah Anda ingin keluar dari halaman login?")) {
-        window.location.href = "about:blank";
-      }
-    });
-  }
+  bindConfirmRedirect(
+    closeBtn,
+    "Apakah Anda ingin keluar dari halaman login?",
+    "about:blank",
+  );
 
-  document.addEventListener("keypress", function (e) {
-    if (e.key === "Enter" && loginForm) {
-      loginForm.requestSubmit();
-    }
-  });
+  submitFormOnEnter(loginForm);
 
-  const inputs = document.querySelectorAll(".input-box input");
-
-  inputs.forEach((input) => {
-    input.addEventListener("focus", function () {
-      this.parentElement.style.boxShadow = "0 0 15px rgba(255,20,147,.6)";
-    });
-
-    input.addEventListener("blur", function () {
-      this.parentElement.style.boxShadow = "none";
-    });
-  });
+  initInputGlow(".input-box input");
 
   if (passwordInput && passwordIcon) {
     passwordIcon.style.cursor = "pointer";

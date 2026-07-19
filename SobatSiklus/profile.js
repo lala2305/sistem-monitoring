@@ -11,25 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const photoInput = document.getElementById("photoInput");
   const previewImage = document.getElementById("previewImage");
 
-  if (photoInput && previewImage) {
-    photoInput.addEventListener("change", function () {
-      const file = this.files[0];
-
-      if (!file) return;
-
-      if (!file.type.startsWith("image/")) {
-        alert("File harus berupa gambar.");
-        this.value = "";
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        previewImage.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
+  bindImagePreview(photoInput, previewImage, { requireImage: true });
 
   // ==========================================
   // EDIT PROFIL
@@ -57,29 +39,21 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!regexEmail.test(email)) {
+      if (!validateEmail(email)) {
         alert("Format email tidak valid.");
         return;
       }
 
-      if (hp !== "" && !/^[0-9]{10,15}$/.test(hp)) {
+      if (hp !== "" && !validatePhone(hp)) {
         alert("Nomor HP tidak valid.");
         return;
       }
 
       const button = profileForm.querySelector("button[type='submit']");
-      if (button) {
-        button.disabled = true;
-        button.innerHTML = "Menyimpan...";
-      }
+      setButtonLoading(button, "Menyimpan...");
 
       setTimeout(() => {
-        if (button) {
-          button.innerHTML = "Simpan Perubahan";
-          button.disabled = false;
-        }
-
+        resetButton(button, "Simpan Perubahan");
         showToast("Profil berhasil diperbarui.");
       }, 1800);
     });
@@ -105,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      if (newPass.length < 8) {
+      if (!validatePassword(newPass)) {
         alert("Password minimal 8 karakter.");
         return;
       }
@@ -116,17 +90,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const btn = passwordForm.querySelector("button[type='submit']");
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = "Mengubah...";
-      }
+      setButtonLoading(btn, "Mengubah...");
 
       setTimeout(() => {
-        if (btn) {
-          btn.disabled = false;
-          btn.innerHTML = "Ganti Password";
-        }
-
+        resetButton(btn, "Ganti Password");
         passwordForm.reset();
         showToast("Password berhasil diperbarui.");
       }, 2000);
@@ -151,17 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // HOVER CARD
   // ==========================================
 
-  const cards = document.querySelectorAll(".card");
-
-  cards.forEach((card) => {
-    card.addEventListener("mouseenter", () => {
-      card.style.transform = "translateY(-8px)";
-    });
-
-    card.addEventListener("mouseleave", () => {
-      card.style.transform = "translateY(0px)";
-    });
-  });
+  initCardHover(".card");
 
   // ==========================================
   // COUNTER STATISTIK
@@ -189,48 +146,21 @@ document.addEventListener("DOMContentLoaded", () => {
   // SIDEBAR ACTIVE
   // ==========================================
 
-  const menu = document.querySelectorAll(".sidebar li");
-  menu.forEach((item) => {
-    item.addEventListener("click", function () {
-      menu.forEach((i) => i.classList.remove("active"));
-      this.classList.add("active");
-    });
-  });
+  initActiveMenu(".sidebar li");
 
   // ==========================================
   // LOGOUT
   // ==========================================
 
   const logout = document.querySelector(".fa-right-from-bracket");
-  if (logout && logout.parentElement) {
-    logout.parentElement.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (confirm("Apakah Anda yakin ingin logout?")) {
-        window.location.href = "index.html";
-      }
-    });
+  if (logout) {
+    bindConfirmRedirect(
+      logout.parentElement,
+      "Apakah Anda yakin ingin logout?",
+      "index.html",
+    );
   }
 });
-
-// ==========================================
-// TOAST
-// ==========================================
-
-function showToast(message) {
-  let toast = document.createElement("div");
-  toast.className = "toast";
-  toast.innerText = message;
-  document.body.appendChild(toast);
-
-  requestAnimationFrame(() => {
-    toast.classList.add("show");
-  });
-
-  setTimeout(() => {
-    toast.classList.remove("show");
-    setTimeout(() => toast.remove(), 500);
-  }, 2500);
-}
 
 // ==========================================
 // AUTO FOCUS

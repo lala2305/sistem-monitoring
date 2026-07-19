@@ -115,7 +115,7 @@ const defaultSetting = {
         LOAD DATA LOCAL STORAGE
 =====================================================*/
 
-let setting = JSON.parse(localStorage.getItem("setting")) || defaultSetting;
+let setting = getStoredJSON("setting", defaultSetting);
 /*=====================================================
         TAMPILKAN KE FORM
 =====================================================*/
@@ -166,9 +166,11 @@ function loadSetting() {
 window.onload = function () {
   loadSetting();
 };
+
+const previewPhoto = document.getElementById("previewPhoto");
 const savedPhoto = localStorage.getItem("profilePhoto");
 
-if (savedPhoto) {
+if (savedPhoto && previewPhoto) {
   previewPhoto.src = savedPhoto;
 }
 /*=====================================================
@@ -176,6 +178,28 @@ if (savedPhoto) {
 =====================================================*/
 
 function saveSetting() {
+  if (!validateEmail(email.value)) {
+    showToast("Email tidak valid.", "error");
+    return;
+  }
+
+  if (!validatePhone(phone.value)) {
+    showToast("Nomor HP tidak valid.", "error");
+    return;
+  }
+
+  if (password.value !== "") {
+    if (!validatePassword(password.value)) {
+      showToast("Password minimal 8 karakter.", "error");
+      return;
+    }
+
+    if (password.value !== confirmPassword.value) {
+      showToast("Konfirmasi password tidak sesuai.", "error");
+      return;
+    }
+  }
+
   setting.nama = nama.value.trim();
 
   setting.email = email.value.trim();
@@ -230,57 +254,21 @@ function saveSetting() {
   // SIMPAN
   // ============================
 
-  localStorage.setItem(
-    "setting",
+  setStoredJSON("setting", setting);
 
-    JSON.stringify(setting),
-  );
-
+  loadingButton();
   showSuccess();
 }
 /*=====================================================
         BUTTON SIMPAN
 =====================================================*/
-/*=====================================================
-        VALIDASI FORM
-=====================================================*/
 
-if (!validateEmail(email.value)) {
-  showToast("Email tidak valid.", "error");
-
-  return;
-}
-
-if (!validatePhone(phone.value)) {
-  showToast("Nomor HP tidak valid.", "error");
-
-  return;
-}
-
-if (password.value !== "") {
-  if (!validatePassword(password.value)) {
-    showToast("Password minimal 8 karakter.", "error");
-
-    return;
-  }
-
-  if (password.value !== confirmPassword.value) {
-    showToast("Konfirmasi password tidak sesuai.", "error");
-
-    return;
-  }
-}
-btnSave.addEventListener(
-  "click",
-
-  function () {
-    saveSetting();
-  },
-);
+btnSave.addEventListener("click", function () {
+  saveSetting();
+});
 /*=====================================================
         SUCCESS MESSAGE
 =====================================================*/
-loadingButton();
 
 function showSuccess() {
   showToast("Pengaturan berhasil disimpan.");
@@ -300,7 +288,7 @@ function resetSetting() {
   setting = { ...defaultSetting };
 
   // simpan kembali
-  localStorage.setItem("setting", JSON.stringify(setting));
+  setStoredJSON("setting", setting);
 
   // tampilkan kembali ke form
   loadSetting();
@@ -318,161 +306,47 @@ btnReset.addEventListener("click", function () {
             BUTTON BATAL
 =====================================================*/
 
-btnCancel.addEventListener("click", function () {
-  const keluar = confirm("Batalkan perubahan dan kembali ke Dashboard?");
-
-  if (keluar) {
-    window.location.href = "dashboard.html";
-  }
-});
+bindConfirmRedirect(
+  btnCancel,
+  "Batalkan perubahan dan kembali ke Dashboard?",
+  "dashboard.html",
+);
 /*=====================================================
             PREVIEW FOTO PROFIL
 =====================================================*/
 
-const previewPhoto = document.getElementById("previewPhoto");
+bindImagePreview(photo, previewPhoto);
 
-if (photo) {
-  photo.addEventListener("change", function () {
-    const file = this.files[0];
-
-    if (!file) return;
-
-    const reader = new FileReader();
-
-    reader.onload = function (e) {
-      previewPhoto.src = e.target.result;
-    };
-
-    reader.readAsDataURL(file);
-  });
-}
 /*=====================================================
         SIMPAN FOTO
 =====================================================*/
 
 function savePhoto(file) {
-  const reader = new FileReader();
-
-  reader.onload = function (e) {
-    localStorage.setItem("profilePhoto", e.target.result);
-  };
-
-  reader.readAsDataURL(file);
-}
-photo.addEventListener("change", function () {
-  const file = this.files[0];
-
-  if (!file) return;
-
-  savePhoto(file);
-
-  const reader = new FileReader();
-
-  reader.onload = function (e) {
-    previewPhoto.src = e.target.result;
-  };
-
-  reader.readAsDataURL(file);
-});
-/*=====================================================
-        VALIDASI EMAIL
-=====================================================*/
-
-function validateEmail(emailAddress) {
-  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  return regex.test(emailAddress);
+  readImageAsDataURL(file, (src) => {
+    localStorage.setItem("profilePhoto", src);
+  });
 }
 
-/*=====================================================
-        VALIDASI PASSWORD
-=====================================================*/
-
-function validatePassword(passwordValue) {
-  return passwordValue.length >= 8;
-}
-
-/*=====================================================
-        VALIDASI NOMOR HP
-=====================================================*/
-
-function validatePhone(phoneNumber) {
-  const regex = /^[0-9]{10,15}$/;
-
-  return regex.test(phoneNumber);
-}
-/*=====================================================
-        VALIDASI FORM
-=====================================================*/
-
-if (!validateEmail(email.value)) {
-  showToast("Email tidak valid.", "error");
-
-  return;
-}
-
-if (!validatePhone(phone.value)) {
-  showToast("Nomor HP tidak valid.", "error");
-
-  return;
-}
-
-if (password.value !== "") {
-  if (!validatePassword(password.value)) {
-    showToast("Password minimal 8 karakter.", "error");
-
-    return;
-  }
-
-  if (password.value !== confirmPassword.value) {
-    showToast("Konfirmasi password tidak sesuai.", "error");
-
-    return;
-  }
-}
-/*=====================================================
-        VALIDASI FORM
-=====================================================*/
-
-if (!validateEmail(email.value)) {
-  showToast("Email tidak valid.", "error");
-
-  return;
-}
-
-if (!validatePhone(phone.value)) {
-  showToast("Nomor HP tidak valid.", "error");
-
-  return;
-}
-
-if (password.value !== "") {
-  if (!validatePassword(password.value)) {
-    showToast("Password minimal 8 karakter.", "error");
-
-    return;
-  }
-
-  if (password.value !== confirmPassword.value) {
-    showToast("Konfirmasi password tidak sesuai.", "error");
-
-    return;
-  }
+if (photo) {
+  photo.addEventListener("change", function () {
+    const file = this.files[0];
+    if (file) savePhoto(file);
+  });
 }
 /*=====================================================
             LOADING BUTTON
 =====================================================*/
 
 function loadingButton() {
-  btnSave.disabled = true;
-
-  btnSave.innerHTML =
-    '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+  setButtonLoading(
+    btnSave,
+    '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...',
+  );
 
   setTimeout(() => {
-    btnSave.disabled = false;
-
-    btnSave.innerHTML =
-      '<i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan';
+    resetButton(
+      btnSave,
+      '<i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan',
+    );
   }, 1500);
 }

@@ -9,38 +9,15 @@
 
 const greetingTitle = document.querySelector("header h1");
 
-const hour = new Date().getHours();
-
-let greeting = "";
-
-if (hour >= 5 && hour < 11) {
-  greeting = "Selamat Pagi ☀️";
-} else if (hour >= 11 && hour < 15) {
-  greeting = "Selamat Siang 🌤️";
-} else if (hour >= 15 && hour < 18) {
-  greeting = "Selamat Sore 🌇";
-} else {
-  greeting = "Selamat Malam 🌙";
-}
-
-greetingTitle.innerHTML = greeting + ", Lala";
+greetingTitle.innerHTML = getTimeGreeting() + ", Lala";
 
 // ================================
 // TANGGAL HARI INI
 // ================================
 
-const options = {
-  weekday: "long",
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-};
-
-const today = new Date().toLocaleDateString("id-ID", options);
-
 const headerText = document.querySelector("header p");
 
-headerText.innerHTML = today;
+headerText.innerHTML = formatIndonesianDate();
 
 // ================================
 // DATA DUMMY
@@ -111,35 +88,13 @@ new Chart(ctx, {
 // CARD ANIMATION
 // ================================
 
-const cards = document.querySelectorAll(".card,.box");
-
-cards.forEach((card) => {
-  card.addEventListener("mouseenter", () => {
-    card.style.transform = "translateY(-8px)";
-
-    card.style.transition = ".3s";
-  });
-
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "translateY(0px)";
-  });
-});
+initCardHover(".card,.box");
 
 // ================================
 // SIDEBAR MENU ACTIVE
 // ================================
 
-const menuItems = document.querySelectorAll(".menu li");
-
-menuItems.forEach((item) => {
-  item.addEventListener("click", function () {
-    menuItems.forEach((i) => {
-      i.classList.remove("active");
-    });
-
-    this.classList.add("active");
-  });
-});
+initActiveMenu(".menu li");
 
 // ================================
 // BUTTON EDIT PROFILE
@@ -199,10 +154,8 @@ setInterval(() => {
 
 const logout = document.querySelectorAll(".menu li")[5];
 
-logout.addEventListener("click", function () {
-  const keluar = confirm("Apakah Anda yakin ingin logout?");
-
-  if (keluar) {
-    window.location.href = "index.html";
-  }
-});
+bindConfirmRedirect(
+  logout,
+  "Apakah Anda yakin ingin logout?",
+  "index.html",
+);

@@ -298,26 +298,18 @@ filterButtons.forEach((btn) => {
   });
 });
 
-let bookmarkArticles =
-  JSON.parse(localStorage.getItem("bookmarkArticles")) || [];
+let favoriteArticles = getStoredJSON("favoriteArticles", []);
+let bookmarkArticles = getStoredJSON("bookmarkArticles", []);
 /*==================================================
         SAVE LOCAL STORAGE
 ==================================================*/
 
 function saveFavorite() {
-  localStorage.setItem(
-    "favoriteArticles",
-
-    JSON.stringify(favoriteArticles),
-  );
+  setStoredJSON("favoriteArticles", favoriteArticles);
 }
 
 function saveBookmark() {
-  localStorage.setItem(
-    "bookmarkArticles",
-
-    JSON.stringify(bookmarkArticles),
-  );
+  setStoredJSON("bookmarkArticles", bookmarkArticles);
 }
 /*==================================================
         FAVORITE

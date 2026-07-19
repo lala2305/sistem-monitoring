@@ -1,32 +1,38 @@
 <?php
 
+function generateID($prefix){
+
+return $prefix.time().rand(100,999);
+
+}
+
 function generateUserID(){
 
-return "USR".time().rand(100,999);
+return generateID("USR");
 
 }
 
 function generatePeriodID(){
 
-return "PER".time().rand(100,999);
+return generateID("PER");
 
 }
 
 function generateArticleID(){
 
-return "ART".time().rand(100,999);
+return generateID("ART");
 
 }
 
 function generateSymptomID(){
 
-return "SYM".time().rand(100,999);
+return generateID("SYM");
 
 }
 
 function generateSettingID(){
 
-return "SET".time().rand(100,999);
+return generateID("SET");
 
 }
 
