@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Sobat Siklus</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Bentuk Pink -->
+      <div class="shape"></div>
+
+      <!-- Tombol Close -->
+      <div class="close">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+
+      <!-- Form Login -->
+      <div class="login-box">
+        <h1>LOGIN</h1>
+
+        <form id="loginForm">
+          <!-- Username -->
+          <div class="input-box">
+            <i class="fa-regular fa-user"></i>
+            <input
+              type="text"
+              id="username"
+              autocomplete="username"
+              placeholder="Username"
+              required
+            />
+          </div>
+
+          <!-- Password -->
+          <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+            <input
+              type="password"
+              id="password"
+              autocomplete="current-password"
+              placeholder="Password"
+              required
+            />
+          </div>
+
+          <!-- Remember Me -->
+          <div class="remember">
+            <input type="checkbox" id="remember" />
+
+            <label for="remember"> Remember me </label>
+          </div>
+
+          <!-- Button Login -->
+          <button type="submit" class="btn-login">Sign In</button>
+        </form>
+
+        <!-- Forgot Password -->
+        <a href="recover.html" class="forgot"> Forget your password? </a>
+
+        <!-- Register -->
+        <div class="register">
+          Don't have account?
+          <a href="register.html"> Register </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Javascript -->
+    <script src="utils.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

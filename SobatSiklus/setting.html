@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Pengaturan | Siklusku</title>
+
+    <link rel="stylesheet" href="css/setting.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- ==============================
+            SIDEBAR
+    =============================== -->
+
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="assets/logo.png" alt="Logo" />
+
+        <div>
+          <h2>Siklusku</h2>
+
+          <span>Monitoring Menstruasi</span>
+        </div>
+      </div>
+
+      <ul>
+        <li>
+          <a href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="kalender.html">
+            <i class="fa-solid fa-calendar-days"></i>
+
+            Kalender
+          </a>
+        </li>
+
+        <li>
+          <a href="artikel.html">
+            <i class="fa-solid fa-book-open"></i>
+
+            Artikel
+          </a>
+        </li>
+
+        <li>
+          <a href="profil.html">
+            <i class="fa-solid fa-user"></i>
+
+            Profil
+          </a>
+        </li>
+
+        <li class="active">
+          <a href="setting.html">
+            <i class="fa-solid fa-gear"></i>
+
+            Pengaturan
+          </a>
+        </li>
+
+        <li class="logout">
+          <a href="login.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Keluar
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- ==============================
+            CONTENT
+    =============================== -->
+
+    <main class="content">
+      <header>
+        <div>
+          <h1>
+            <i class="fa-solid fa-gear"></i>
+
+            Pengaturan
+          </h1>
+
+          <p>
+            Kelola akun, notifikasi, preferensi aplikasi, dan pengaturan sistem
+            monitoring haid.
+          </p>
+        </div>
+      </header>
+
+      <!-- ==============================
+                PROFILE CARD
+        =============================== -->
+
+      <section class="profile-card">
+        <div class="profile-left">
+          <img
+            src="assets/profile.jpg"
+            alt="Foto Profil"
+            class="profile-image"
+          />
+
+          <div>
+            <h2>Lala Marwiyah</h2>
+
+            <p>lala@email.com</p>
+
+            <span> Pengguna Aktif </span>
+          </div>
+        </div>
+
+        <button class="edit-profile">
+          <i class="fa-solid fa-user-pen"></i>
+
+          Edit Profil
+        </button>
+      </section>
+
+      <!-- ==============================
+            BAGIAN SELANJUTNYA
+        =============================== -->
+      <!-- ==========================================
+                PENGATURAN AKUN
+        =========================================== -->
+
+      <section class="setting-card">
+        <div class="card-title">
+          <i class="fa-solid fa-user-gear"></i>
+
+          <h2>Pengaturan Akun</h2>
+        </div>
+
+        <div class="setting-group">
+          <!-- Nama -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-user"></i>
+
+              <div>
+                <h3>Nama Lengkap</h3>
+
+                <p>Ubah nama pengguna akun Anda.</p>
+              </div>
+            </div>
+
+            <input type="text" id="nama" value="Lala Marwiyah" />
+          </div>
+
+          <!-- Email -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-envelope"></i>
+
+              <div>
+                <h3>Email</h3>
+
+                <p>Email digunakan untuk login.</p>
+              </div>
+            </div>
+
+            <input type="email" id="email" value="lala@email.com" />
+          </div>
+
+          <!-- Password -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-lock"></i>
+
+              <div>
+                <h3>Password Baru</h3>
+
+                <p>Masukkan password baru.</p>
+              </div>
+            </div>
+
+            <input type="password" id="password" placeholder="********" />
+          </div>
+
+          <!-- Konfirmasi Password -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-key"></i>
+
+              <div>
+                <h3>Konfirmasi Password</h3>
+
+                <p>Masukkan kembali password baru.</p>
+              </div>
+            </div>
+
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="********"
+            />
+          </div>
+
+          <!-- Nomor HP -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-phone"></i>
+
+              <div>
+                <h3>Nomor HP</h3>
+
+                <p>Nomor telepon aktif.</p>
+              </div>
+            </div>
+
+            <input type="text" id="phone" value="08xxxxxxxxxx" />
+          </div>
+
+          <!-- Foto Profil -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-camera"></i>
+
+              <div>
+                <h3>Foto Profil</h3>
+
+                <p>Unggah foto profil baru.</p>
+              </div>
+            </div>
+
+            <input type="file" id="photo" accept="image/*" />
+          </div>
+        </div>
+      </section>
+      <!-- ==========================================
+                PENGATURAN NOTIFIKASI
+        =========================================== -->
+
+      <section class="setting-card">
+        <div class="card-title">
+          <i class="fa-solid fa-bell"></i>
+
+          <h2>Pengaturan Notifikasi</h2>
+        </div>
+
+        <div class="setting-group">
+          <!-- Pengingat Haid -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-droplet"></i>
+
+              <div>
+                <h3>Pengingat Haid</h3>
+
+                <p>Beritahu saat jadwal menstruasi akan dimulai.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="notifHaid" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Ovulasi -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-seedling"></i>
+
+              <div>
+                <h3>Pengingat Ovulasi</h3>
+
+                <p>Notifikasi masa ovulasi.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="notifOvulasi" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Masa Subur -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-leaf"></i>
+
+              <div>
+                <h3>Pengingat Masa Subur</h3>
+
+                <p>Informasi perkiraan masa subur.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="notifSubur" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Istihadhah -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-mosque"></i>
+
+              <div>
+                <h3>Pengingat Istihadhah</h3>
+
+                <p>Notifikasi jika perdarahan melebihi batas haid.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="notifIstihadho" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Catatan -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-note-sticky"></i>
+
+              <div>
+                <h3>Pengingat Catatan Harian</h3>
+
+                <p>Ingatkan untuk mengisi catatan harian.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="notifCatatan" />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Air -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-glass-water"></i>
+
+              <div>
+                <h3>Pengingat Minum Air</h3>
+
+                <p>Notifikasi menjaga hidrasi tubuh.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="notifAir" />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Artikel -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-book-medical"></i>
+
+              <div>
+                <h3>Rekomendasi Artikel Harian</h3>
+
+                <p>Tampilkan artikel edukasi sesuai kondisi pengguna.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="notifArtikel" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+      <!-- ==========================================
+                PENGATURAN SIKLUS HAID
+        =========================================== -->
+
+      <section class="setting-card">
+        <div class="card-title">
+          <i class="fa-solid fa-calendar-days"></i>
+
+          <h2>Pengaturan Siklus Haid</h2>
+        </div>
+
+        <div class="setting-group">
+          <!-- Lama Siklus -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-repeat"></i>
+
+              <div>
+                <h3>Lama Siklus Menstruasi</h3>
+
+                <p>Rata-rata panjang siklus menstruasi.</p>
+              </div>
+            </div>
+
+            <select id="cycleLength">
+              <option value="21">21 Hari</option>
+              <option value="22">22 Hari</option>
+              <option value="23">23 Hari</option>
+              <option value="24">24 Hari</option>
+              <option value="25">25 Hari</option>
+              <option value="26">26 Hari</option>
+              <option value="27">27 Hari</option>
+              <option value="28" selected>28 Hari</option>
+              <option value="29">29 Hari</option>
+              <option value="30">30 Hari</option>
+              <option value="31">31 Hari</option>
+              <option value="32">32 Hari</option>
+              <option value="33">33 Hari</option>
+              <option value="34">34 Hari</option>
+              <option value="35">35 Hari</option>
+            </select>
+          </div>
+
+          <!-- Lama Haid -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-droplet"></i>
+
+              <div>
+                <h3>Lama Menstruasi</h3>
+
+                <p>Rata-rata lama menstruasi setiap bulan.</p>
+              </div>
+            </div>
+
+            <select id="periodLength">
+              <option>3 Hari</option>
+              <option>4 Hari</option>
+              <option selected>5 Hari</option>
+              <option>6 Hari</option>
+              <option>7 Hari</option>
+              <option>8 Hari</option>
+              <option>9 Hari</option>
+              <option>10 Hari</option>
+            </select>
+          </div>
+
+          <!-- Prediksi -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-chart-line"></i>
+
+              <div>
+                <h3>Metode Prediksi Siklus</h3>
+
+                <p>Pilih metode prediksi yang digunakan aplikasi.</p>
+              </div>
+            </div>
+
+            <select id="predictionMethod">
+              <option selected>Prediksi Otomatis</option>
+
+              <option>Berdasarkan Riwayat Haid</option>
+
+              <option>Analisis Semantic Web</option>
+            </select>
+          </div>
+
+          <!-- Masa Subur -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-seedling"></i>
+
+              <div>
+                <h3>Prediksi Masa Subur</h3>
+
+                <p>Hitung masa subur secara otomatis.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="fertilePrediction" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Ovulasi -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-circle-dot"></i>
+
+              <div>
+                <h3>Prediksi Ovulasi</h3>
+
+                <p>Hitung ovulasi secara otomatis.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="ovulationPrediction" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Reminder -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-bell"></i>
+
+              <div>
+                <h3>Pengingat Prediksi Haid</h3>
+
+                <p>Berikan notifikasi beberapa hari sebelum haid.</p>
+              </div>
+            </div>
+
+            <select id="reminderDay">
+              <option>1 Hari Sebelum</option>
+
+              <option>2 Hari Sebelum</option>
+
+              <option selected>3 Hari Sebelum</option>
+
+              <option>5 Hari Sebelum</option>
+
+              <option>7 Hari Sebelum</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <!-- ==========================================
+        PENGATURAN TAMPILAN
+=========================================== -->
+
+      <section class="setting-card">
+        <div class="card-title">
+          <i class="fa-solid fa-palette"></i>
+
+          <h2>Pengaturan Tampilan</h2>
+        </div>
+
+        <div class="setting-group">
+          <!-- Tema -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-sun"></i>
+
+              <div>
+                <h3>Tema Aplikasi</h3>
+
+                <p>Aplikasi menggunakan mode terang.</p>
+              </div>
+            </div>
+
+            <select id="theme">
+              <option selected>Mode Terang</option>
+            </select>
+          </div>
+
+          <!-- Ukuran Font -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-font"></i>
+
+              <div>
+                <h3>Ukuran Huruf</h3>
+
+                <p>Sesuaikan ukuran teks aplikasi.</p>
+              </div>
+            </div>
+
+            <select id="fontSize">
+              <option>Kecil</option>
+
+              <option selected>Sedang</option>
+
+              <option>Besar</option>
+            </select>
+          </div>
+
+          <!-- Bahasa -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-language"></i>
+
+              <div>
+                <h3>Bahasa</h3>
+
+                <p>Pilih bahasa aplikasi.</p>
+              </div>
+            </div>
+
+            <select id="language">
+              <option selected>Bahasa Indonesia</option>
+
+              <option>English</option>
+            </select>
+          </div>
+
+          <!-- Format Tanggal -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-calendar"></i>
+
+              <div>
+                <h3>Format Tanggal</h3>
+
+                <p>Atur tampilan format tanggal.</p>
+              </div>
+            </div>
+
+            <select id="dateFormat">
+              <option selected>DD/MM/YYYY</option>
+
+              <option>MM/DD/YYYY</option>
+
+              <option>YYYY-MM-DD</option>
+            </select>
+          </div>
+
+          <!-- Warna Aksen -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-fill-drip"></i>
+
+              <div>
+                <h3>Warna Aksen</h3>
+
+                <p>Pilih warna utama aplikasi.</p>
+              </div>
+            </div>
+
+            <select id="accentColor">
+              <option selected>Pink</option>
+
+              <option>Ungu</option>
+
+              <option>Biru</option>
+
+              <option>Hijau</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <!-- ==========================================
+        PENGATURAN ARTIKEL
+=========================================== -->
+
+      <section class="setting-card">
+        <div class="card-title">
+          <i class="fa-solid fa-book-open"></i>
+
+          <h2>Pengaturan Artikel Edukasi</h2>
+        </div>
+
+        <div class="setting-group">
+          <!-- Riwayat -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+
+              <div>
+                <h3>Simpan Riwayat Bacaan</h3>
+
+                <p>Menyimpan artikel yang pernah dibaca.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="historyArticle" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Favorit -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-heart"></i>
+
+              <div>
+                <h3>Sinkronisasi Artikel Favorit</h3>
+
+                <p>Simpan artikel favorit ke akun Anda.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="favoriteArticle" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Bookmark -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-bookmark"></i>
+
+              <div>
+                <h3>Sinkronisasi Baca Nanti</h3>
+
+                <p>Simpan daftar artikel untuk dibaca nanti.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="bookmarkArticle" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Notifikasi -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-bell"></i>
+
+              <div>
+                <h3>Notifikasi Artikel Baru</h3>
+
+                <p>Beritahu ketika terdapat artikel terbaru.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="newArticle" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Rekomendasi -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-lightbulb"></i>
+
+              <div>
+                <h3>Rekomendasi Berdasarkan Siklus Haid</h3>
+
+                <p>Tampilkan artikel sesuai fase siklus menstruasi.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="cycleRecommendation" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Semantic -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-brain"></i>
+
+              <div>
+                <h3>Rekomendasi Semantic Web</h3>
+
+                <p>
+                  Gunakan OWL, RDF, dan SPARQL untuk memberikan rekomendasi
+                  artikel secara cerdas.
+                </p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="semanticRecommendation" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+      <!-- ==========================================
+        PENGATURAN SEMANTIC WEB
+=========================================== -->
+
+      <section class="setting-card">
+        <div class="card-title">
+          <i class="fa-solid fa-network-wired"></i>
+
+          <h2>Pengaturan Semantic Web</h2>
+        </div>
+
+        <div class="setting-group">
+          <!-- Status Server -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-server"></i>
+
+              <div>
+                <h3>Status Apache Jena Fuseki</h3>
+
+                <p>Status koneksi server Semantic Web.</p>
+              </div>
+            </div>
+
+            <span class="status online"> 🟢 Terhubung </span>
+          </div>
+
+          <!-- Sinkronisasi RDF -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-arrows-rotate"></i>
+
+              <div>
+                <h3>Sinkronisasi RDF</h3>
+
+                <p>Sinkronkan data pengguna dengan RDF.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="syncRDF" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Inferensi -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-brain"></i>
+
+              <div>
+                <h3>Inferensi OWL</h3>
+
+                <p>Aktifkan reasoning OWL.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="owlReasoning" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- SPARQL -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-database"></i>
+
+              <div>
+                <h3>Analisis SPARQL</h3>
+
+                <p>Gunakan query SPARQL untuk rekomendasi.</p>
+              </div>
+            </div>
+
+            <label class="switch">
+              <input type="checkbox" id="sparqlAnalysis" checked />
+
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Auto Sync -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+
+              <div>
+                <h3>Sinkronisasi Otomatis</h3>
+
+                <p>Perbarui data RDF secara otomatis.</p>
+              </div>
+            </div>
+
+            <select id="syncInterval">
+              <option>Setiap Login</option>
+
+              <option selected>Setiap Perubahan Data</option>
+
+              <option>1 Jam Sekali</option>
+
+              <option>6 Jam Sekali</option>
+
+              <option>24 Jam Sekali</option>
+            </select>
+          </div>
+
+          <!-- Endpoint -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-link"></i>
+
+              <div>
+                <h3>Endpoint Fuseki</h3>
+
+                <p>Alamat server Semantic Web.</p>
+              </div>
+            </div>
+
+            <input
+              type="text"
+              id="endpoint"
+              value="http://localhost:3030/monitoring"
+              readonly
+            />
+          </div>
+
+          <!-- Sinkronisasi Terakhir -->
+
+          <div class="setting-item">
+            <div class="setting-info">
+              <i class="fa-solid fa-clock"></i>
+
+              <div>
+                <h3>Sinkronisasi Terakhir</h3>
+
+                <p>Status sinkronisasi terakhir.</p>
+              </div>
+            </div>
+
+            <span class="status"> 08 Juli 2026 21:30 WIB </span>
+          </div>
+        </div>
+      </section>
+      <!-- ==========================================
+        TENTANG APLIKASI
+=========================================== -->
+
+      <section class="setting-card">
+        <div class="card-title">
+          <i class="fa-solid fa-circle-info"></i>
+
+          <h2>Tentang Aplikasi</h2>
+        </div>
+
+        <div class="about-container">
+          <!-- Logo -->
+
+          <div class="about-logo">
+            <img src="assets/logo.png" alt="Logo" />
+          </div>
+
+          <!-- Informasi -->
+
+          <div class="about-content">
+            <h2>Sistem Monitoring Haid</h2>
+
+            <h4>Berbasis Semantic Web</h4>
+
+            <p>
+              Sistem Monitoring Haid merupakan aplikasi berbasis web yang
+              membantu pengguna dalam melakukan pencatatan siklus menstruasi,
+              prediksi haid, prediksi ovulasi, masa subur, pencatatan gejala,
+              catatan harian, serta rekomendasi artikel edukasi berdasarkan
+              Semantic Web menggunakan OWL, RDF dan SPARQL.
+            </p>
+          </div>
+        </div>
+
+        <hr />
+
+        <!-- Informasi Sistem -->
+
+        <div class="system-information">
+          <div class="info-row">
+            <span>
+              <i class="fa-solid fa-code"></i>
+
+              Versi
+            </span>
+
+            <strong> Version 1.0.0 </strong>
+          </div>
+
+          <div class="info-row">
+            <span>
+              <i class="fa-solid fa-building-columns"></i>
+
+              Universitas
+            </span>
+
+            <strong> Universitas Ngudi Waluyo </strong>
+          </div>
+
+          <div class="info-row">
+            <span>
+              <i class="fa-solid fa-user-graduate"></i>
+
+              Program Studi
+            </span>
+
+            <strong> Teknik Informatika </strong>
+          </div>
+
+          <div class="info-row">
+            <span>
+              <i class="fa-solid fa-user"></i>
+
+              Pengembang
+            </span>
+
+            <strong> Lala Marwiyah </strong>
+          </div>
+
+          <div class="info-row">
+            <span>
+              <i class="fa-solid fa-laptop-code"></i>
+
+              Frontend
+            </span>
+
+            <strong> HTML, CSS, JavaScript </strong>
+          </div>
+
+          <div class="info-row">
+            <span>
+              <i class="fa-solid fa-server"></i>
+
+              Backend
+            </span>
+
+            <strong> PHP </strong>
+          </div>
+
+          <div class="info-row">
+            <span>
+              <i class="fa-solid fa-database"></i>
+
+              Database
+            </span>
+
+            <strong> Apache Jena Fuseki (OWL / RDF) </strong>
+          </div>
+
+          <div class="info-row">
+            <span>
+              <i class="fa-solid fa-copyright"></i>
+
+              Hak Cipta
+            </span>
+
+            <strong> © 2026 Lala Marwiyah </strong>
+          </div>
+        </div>
+      </section>
+              <!-- ==========================================
+                TOMBOL AKSI
+        =========================================== -->
+
+        <section class="setting-card">
+
+            <div class="card-title">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                <h2>Simpan Pengaturan</h2>
+
+            </div>
+
+            <p class="save-description">
+
+                Setelah selesai mengubah pengaturan aplikasi,
+                klik tombol <b>Simpan Pengaturan</b> agar perubahan
+                diterapkan pada akun Anda.
+
+            </p>
+
+            <div class="button-group">
+
+                <button
+                    class="btn-save"
+                    id="saveSetting">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Simpan Pengaturan
+
+                </button>
+
+                <button
+                    class="btn-reset"
+                    id="resetSetting">
+
+                    <i class="fa-solid fa-rotate-left"></i>
+
+                    Reset
+
+                </button>
+
+                <button
+                    class="btn-cancel"
+                    id="cancelSetting">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Batal
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="utils.js"></script>
+    <script src="setting.js"></script>
+
+</body>
+
+</html>
+    </main>
+  </body>
+</html>

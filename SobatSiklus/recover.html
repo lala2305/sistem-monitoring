@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Recovery Password</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Shape Kanan -->
+      <div class="shape-right"></div>
+
+      <!-- Tombol Close -->
+      <div class="close">
+        <i class="fa-solid fa-xmark"></i>
+      </div>
+
+      <!-- Box -->
+      <div class="recovery-box">
+        <h1>RECOVERY PASSWORD</h1>
+
+        <p class="subtitle">Recover your password</p>
+
+        <form id="recoverForm">
+          <!-- Username -->
+
+          <div class="input-box">
+            <i class="fa-regular fa-user"></i>
+
+            <input type="text" id="username" placeholder="Username" required />
+          </div>
+
+          <!-- Email -->
+
+          <div class="input-box">
+            <i class="fa-regular fa-envelope"></i>
+
+            <input
+              type="email"
+              id="email"
+              placeholder="Email address"
+              required
+            />
+          </div>
+
+          <!-- Recover Button -->
+
+          <button type="submit" class="recover-btn">Recover</button>
+        </form>
+
+        <!-- OR -->
+
+        <div class="or">
+          <span></span>
+
+          <p>OR</p>
+
+          <span></span>
+        </div>
+
+        <!-- Login Button -->
+
+        <button class="login-btn" onclick="goLogin()">Go back to Login</button>
+      </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="recover.js"></script>
+  </body>
+</html>

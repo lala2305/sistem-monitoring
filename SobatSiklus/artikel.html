@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artikel | Siklusku</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/artikel.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <!-- ===================================
+         SIDEBAR
+         =================================== -->
+
+    <aside class="sidebar">
+      <div class="logo">
+        <img src="assets/logo.png" />
+        <div>
+          <h2>Siklusku</h2>
+          <span>Monitoring Menstruasi</span>
+        </div>
+      </div>
+
+      <ul>
+        <li>
+          <a href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="profile.html">
+            <i class="fa-solid fa-user"></i>
+            Profil
+          </a>
+        </li>
+        <li>
+          <a href="kalender.html">
+            <i class="fa-solid fa-calendar-days"></i>
+            Kalender
+          </a>
+        </li>
+        <li class="active">
+          <a href="artikel.html">
+            <i class="fa-solid fa-book-open"></i>
+            Artikel
+          </a>
+        </li>
+        <li>
+          <a href="setting.html">
+            <i class="fa-solid fa-gear"></i>
+            Pengaturan
+          </a>
+        </li>
+        <li class="logout">
+          <a href="logout.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Keluar
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- ===================================
+         CONTENT
+         =================================== -->
+    <main class="content">
+      <!-- HEADER -->
+      <header>
+        <div>
+          <h1>
+            <i class="fa-solid fa-book-open-reader"></i>
+            Artikel Edukasi
+          </h1>
+          <p>
+            Temukan berbagai artikel terpercaya mengenai kesehatan reproduksi
+            wanita.
+          </p>
+        </div>
+
+        <div class="header-action">
+          <button id="bookmarkBtn">
+            <i class="fa-solid fa-bookmark"></i>
+            Baca Nanti
+          </button>
+          <button id="favoriteBtn">
+            <i class="fa-solid fa-heart"></i>
+            Favorit
+          </button>
+        </div>
+      </header>
+
+      <!-- SEARCH -->
+      <section class="search-section">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari artikel berdasarkan judul, kategori atau kata kunci..."
+          />
+        </div>
+      </section>
+
+      <!-- FILTER -->
+      <section class="category-filter">
+        <button class="filter active">Semua</button>
+        <button class="filter">Menstruasi</button>
+        <button class="filter">Kesuburan</button>
+        <button class="filter">Kehamilan</button>
+        <button class="filter">Nutrisi</button>
+        <button class="filter">Psikologi</button>
+        <button class="filter">Gaya Hidup</button>
+        <button class="filter">Kesehatan</button>
+      </section>
+
+      <!-- ===================================
+           ARTIKEL GRID
+           =================================== -->
+      <section class="article-grid"></section>
+    </main>
+  </body>
+</html>
+
+<!-- ===================================
+     ARTICLE TEMPLATE
+     Template ini akan digunakan oleh
+     artikel.js untuk membuat card
+     =================================== -->
+
+<template id="articleTemplate">
+  <article class="article-card">
+    <!-- Thumbnail -->
+    <div class="article-image">
+      <img src="" alt="Thumbnail Artikel" class="thumbnail" />
+      <!-- Badge -->
+      <span class="badge-category">
+        Menstruasi
+      </span>
+    </div>
+
+    <!-- Content -->
+    <div class="article-content">
+      <h2 class="article-title">
+        Judul Artikel
+      </h2>
+
+      <p class="article-summary">
+        Ringkasan artikel akan tampil di sini...
+      </p>
+
+      <!-- Metadata -->
+      <div class="article-meta">
+        <div class="meta-item">
+          <i class="fa-solid fa-layer-group"></i>
+          <span class="genre">
+            Edukasi
+          </span>
+        </div>
+        <div class="meta-item">
+          <i class="fa-solid fa-book"></i>
+          <span class="category">
+            Menstruasi
+          </span>
+        </div>
+      </div>
+
+      <div class="article-meta">
+        <div class="meta-item">
+          <i class="fa-solid fa-user"></i>
+          <span class="author">
+            Admin
+          </span>
+        </div>
+        <div class="meta-item">
+          <i class="fa-solid fa-calendar"></i>
+          <span class="date">
+            27 Juni 2026
+          </span>
+        </div>
+      </div>
+
+      <div class="article-meta">
+        <div class="meta-item">
+          <i class="fa-solid fa-clock"></i>
+          <span class="reading-time">
+            5 Menit
+          </span>
+        </div>
+      </div>
+
+      <!-- Action -->
+      <div class="article-action">
+        <button class="favorite-btn">
+          <i class="fa-regular fa-heart"></i>
+        </button>
+        <button class="bookmark-btn">
+          <i class="fa-regular fa-bookmark"></i>
+        </button>
+        <button class="read-btn">
+          <i class="fa-solid fa-book-open"></i>
+          Baca Selengkapnya
+        </button>
+      </div>
+    </div>
+  </article>
+</template>
+<!-- ===================================
+     DAFTAR ARTIKEL
+     =================================== -->
+
+<div id="articleContainer">
+  <!--
+    Card artikel akan dibuat otomatis
+    oleh artikel.js
+  -->
+</div>
+<!-- ===================================
+     PAGINATION
+     =================================== -->
+
+<section class="pagination-section">
+  <button class="page-btn" id="prevPage">
+    <i class="fa-solid fa-angle-left"></i>
+  </button>
+  <button class="page-number active">
+    1
+  </button>
+  <button class="page-number">
+    2
+  </button>
+  <button class="page-number">
+    3
+  </button>
+  <button class="page-number">
+    4
+  </button>
+  <button class="page-btn" id="nextPage">
+    <i class="fa-solid fa-angle-right"></i>
+  </button>
+</section>
+
+<!-- ===================================
+     LOADING
+     =================================== -->
+
+<section id="loading" class="loading-section">
+  <div class="loading-card"></div>
+  <div class="loading-card"></div>
+  <div class="loading-card"></div>
+  <div class="loading-card"></div>
+  <div class="loading-card"></div>
+  <div class="loading-card"></div>
+</section>
+
+<!-- ===================================
+     EMPTY ARTICLE
+     =================================== -->
+
+<section id="emptyArticle" class="empty-state">
+  <img src="assets/empty.png" alt="Empty" />
+  <h2>
+    Artikel Tidak Ditemukan
+  </h2>
+  <p>
+    Coba gunakan kata kunci lain atau pilih kategori yang berbeda.
+  </p>
+</section>
+
+<!-- ===================================
+     MODAL PREVIEW
+     =================================== -->
+
+<div id="articleModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal">
+      &times;
+    </span>
+    <img id="modalImage" src="" alt="" />
+    <div class="modal-body">
+      <h2 id="modalTitle">
+      </h2>
+      <div class="modal-meta">
+        <span id="modalGenre"></span>
+        <span id="modalCategory"></span>
+        <span id="modalAuthor"></span>
+        <span id="modalDate"></span>
+      </div>
+      <p id="modalSummary">
+      </p>
+      <button id="openArticle">
+        <i class="fa-solid fa-book-open"></i>
+        Baca Artikel
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================
+     FOOTER
+     =================================== -->
+
+<footer>
+  <p>
+    © 2026 Siklusku |
+    Sistem Monitoring Menstruasi Berbasis Semantic Web
+  </p>
+</footer>
+
+<script src="utils.js"></script>
+<script src="artikel.js"></script>
+
+</body>
+</html>
