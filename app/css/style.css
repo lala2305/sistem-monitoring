@@ -1,0 +1,470 @@
+:root {
+  --primary: #ff4fa3;
+  --primary-dark: #d13f82;
+  --bg: #fff5fa;
+  --text: #333;
+  --muted: #777;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe2ef, var(--bg));
+  color: var(--text);
+}
+
+.container {
+  position: relative;
+  width: min(90vw, 420px);
+  padding: 2rem 1.5rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 15px 45px rgba(255, 79, 163, 0.18);
+  overflow: hidden;
+}
+
+.shape {
+  position: absolute;
+  top: -60px;
+  right: -70px;
+  width: 180px;
+  height: 180px;
+  background: linear-gradient(135deg, var(--primary), #ff8cc7);
+  border-radius: 50%;
+  opacity: 0.9;
+}
+
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #fff0f7;
+  color: var(--primary-dark);
+  z-index: 2;
+}
+
+.login-box,
+.register-box {
+  position: relative;
+  z-index: 1;
+}
+
+.login-box h1,
+.register-box h1 {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  color: var(--primary-dark);
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #f1c6db;
+  border-radius: 12px;
+  background: #fff;
+  transition: box-shadow 0.2s ease;
+}
+
+.input-box i {
+  color: var(--muted);
+}
+
+.input-box input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.input-box input[type="date"] {
+  cursor: pointer;
+}
+
+.input-box input::-webkit-outer-spin-button,
+.input-box input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.btn-login {
+  border: none;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 79, 163, 0.25);
+}
+
+.forgot,
+.register a {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--primary-dark);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.register {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 1.6rem 1rem;
+  }
+
+  .login-box h1,
+  .register-box h1 {
+    font-size: 1.5rem;
+  }
+}
+
+/* ===========================
+   GOOGLE FONT
+=========================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #fde3e4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===========================
+   CONTAINER
+=========================== */
+
+.container {
+  width: 390px;
+  height: 844px;
+
+  background: #ffffff;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+/* ===========================
+   SHAPE KANAN
+=========================== */
+
+.shape-right {
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  background: #ff0f86;
+
+  right: -90px;
+  bottom: 20px;
+
+  transform: rotate(45deg);
+}
+
+/* ===========================
+   CLOSE BUTTON
+=========================== */
+
+.close {
+  position: absolute;
+
+  top: 18px;
+  right: 20px;
+
+  color: #8d8d8d;
+
+  font-size: 32px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.close:hover {
+  color: white;
+}
+
+/* ===========================
+   RECOVERY BOX
+=========================== */
+
+.recovery-box {
+  width: 100%;
+
+  margin-top: 90px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+}
+
+.recovery-box h1 {
+  color: white;
+
+  font-size: 36px;
+
+  font-weight: 700;
+
+  text-align: center;
+
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  margin-top: 10px;
+
+  color: #ff0f86;
+
+  font-size: 16px;
+
+  margin-bottom: 80px;
+}
+
+/* ===========================
+   INPUT BOX
+=========================== */
+
+.input-box {
+  width: 290px;
+
+  height: 62px;
+
+  border: 4px solid #ff0f86;
+
+  border-radius: 40px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding: 0 20px;
+
+  margin-bottom: 28px;
+
+  transition: 0.3s;
+}
+
+.input-box:hover {
+  box-shadow: 0 0 18px rgba(255, 15, 134, 0.35);
+}
+
+.input-box i {
+  color: #666;
+
+  font-size: 25px;
+
+  margin-right: 16px;
+}
+
+.input-box input {
+  flex: 1;
+
+  background: none;
+
+  border: none;
+
+  outline: none;
+
+  color: white;
+
+  font-size: 18px;
+}
+
+.input-box input::placeholder {
+  color: #777;
+}
+
+/* ===========================
+   RECOVER BUTTON
+=========================== */
+
+.recover-btn {
+  width: 180px;
+
+  height: 55px;
+
+  border: none;
+
+  border-radius: 40px;
+
+  background: #ff0f86;
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  margin-top: 20px;
+
+  transition: 0.3s;
+}
+
+.recover-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 18px rgba(255, 15, 134, 0.5);
+}
+
+/* ===========================
+   OR
+=========================== */
+
+.or {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin: 80px 0 40px;
+}
+
+.or span {
+  width: 120px;
+
+  height: 2px;
+
+  background: #ff0f86;
+}
+
+.or p {
+  color: white;
+
+  margin: 0 18px;
+
+  font-size: 22px;
+
+  font-weight: 300;
+}
+
+/* ===========================
+   LOGIN BUTTON
+=========================== */
+
+.login-btn {
+  width: 250px;
+
+  height: 58px;
+
+  border: none;
+
+  border-radius: 40px;
+
+  background: #ff0f86;
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 8px 18px rgba(255, 15, 134, 0.5);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 420px) {
+  .container {
+    width: 100%;
+
+    height: 100vh;
+  }
+
+  .recovery-box h1 {
+    font-size: 32px;
+  }
+
+  .input-box {
+    width: 85%;
+  }
+
+  .or span {
+    width: 90px;
+  }
+
+  .login-btn {
+    width: 230px;
+  }
+}
