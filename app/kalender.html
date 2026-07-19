@@ -113,6 +113,25 @@
             <div>Min</div>
           </div>
           <div class="calendar" id="calendar"></div>
+          <div class="period-input" id="periodInput">
+            <div class="period-input-head">
+              <i class="fa-solid fa-droplet"></i>
+              <div>
+                <h3>Input Haid</h3>
+                <p>Tanggal dipilih: <strong id="selectedDateLabel">-</strong></p>
+              </div>
+            </div>
+            <p class="period-input-q">Apakah tanggal ini hari pertama haid?</p>
+            <div class="period-input-actions">
+              <button type="button" id="periodYes" class="btn-yes">
+                <i class="fa-solid fa-check"></i> Ya, hari pertama haid
+              </button>
+              <button type="button" id="periodNo" class="btn-no">
+                <i class="fa-solid fa-xmark"></i> Tidak, haid selesai
+              </button>
+            </div>
+            <p class="period-input-status" id="periodStatus"></p>
+          </div>
           <div class="legend">
             <div><span class="dot period"></span> Masa Haid</div>
             <div><span class="dot prediction"></span> Prediksi Haid</div>
@@ -265,22 +284,20 @@
           </div>
           <div class="note-inputs">
             <label>
-              Mood
-              <select id="mood">
-                <option value="">Pilih Mood</option>
-                <option value="😊 Bahagia">😊 Bahagia</option>
-                <option value="😐 Biasa">😐 Biasa</option>
-                <option value="😢 Sedih">😢 Sedih</option>
-                <option value="😡 Emosi">😡 Emosi</option>
-              </select>
+              Air Minum (ml)
+              <div class="water-stepper">
+                <button type="button" id="waterMinus" aria-label="Kurangi 100 ml">
+                  <i class="fa-solid fa-minus"></i> 100 ml
+                </button>
+                <input type="number" id="water" min="0" step="100" value="0" />
+                <button type="button" id="waterPlus" aria-label="Tambah 100 ml">
+                  <i class="fa-solid fa-plus"></i> 100 ml
+                </button>
+              </div>
             </label>
             <label>
-              Air Minum (gelas)
-              <input type="number" id="water" min="0" placeholder="0" />
-            </label>
-            <label>
-              Jam Tidur
-              <input type="number" id="sleep" min="0" placeholder="0" />
+              Jam Tidur (jam)
+              <input type="number" id="sleep" min="0" max="24" placeholder="0" />
             </label>
             <label>
               Catatan
