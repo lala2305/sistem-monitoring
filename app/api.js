@@ -64,6 +64,10 @@ const SobatAPI = {
 
   getCycles: (userID) => apiRequest("cycles.php", { params: { user: userID } }),
   addCycle: (payload) => apiRequest("cycles.php", { method: "POST", body: payload }),
+  startPeriod: (userID, date) =>
+    apiRequest("cycles.php", { method: "POST", body: { action: "start", userID, date } }),
+  endPeriod: (userID, date) =>
+    apiRequest("cycles.php", { method: "POST", body: { action: "end", userID, date } }),
 
   getDiary: (userID) => apiRequest("diary.php", { params: { user: userID } }),
   saveDiary: (payload) => apiRequest("diary.php", { method: "POST", body: payload }),

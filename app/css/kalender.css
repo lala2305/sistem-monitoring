@@ -115,3 +115,25 @@ header p { margin-top: 6px; color: var(--text-light); }
 @media (max-width: 1200px) { .calendar-layout, .bottom-layout { grid-template-columns: 1fr; } .content { padding: 24px; } }
 @media (max-width: 768px) { body { flex-direction: column; } .sidebar { position: relative; width: 100%; height: auto; } .content { margin-left: 0; width: 100%; padding: 20px; } header { flex-direction: column; align-items: flex-start; } .header-right { width: 100%; justify-content: space-between; } }
 @media (max-width: 520px) { .weekdays, .calendar { gap: 8px; } .day { min-height: 82px; padding: 10px; } .note-inputs input, .note-inputs textarea, .note-inputs select { padding: 12px; } .today-btn { width: 100%; justify-content: center; } }
+
+/* --- Period input (Ya/Tidak) --- */
+.period-input { margin-top: 22px; background: #fff8fc; border: 1px solid #f4dee8; border-radius: 18px; padding: 18px; }
+.period-input-head { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+.period-input-head i { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--primary-light); color: var(--primary); font-size: 20px; }
+.period-input-head h3 { color: var(--primary); margin-bottom: 4px; }
+.period-input-head p { color: #777; font-size: 14px; }
+.period-input-q { font-weight: 600; margin-bottom: 12px; }
+.period-input-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.period-input-actions button { flex: 1; min-width: 160px; border: none; border-radius: 14px; padding: 12px 14px; cursor: pointer; font-weight: 600; transition: 0.25s ease; }
+.period-input-actions .btn-yes { background: #ef5350; color: white; }
+.period-input-actions .btn-yes:hover { background: #e53935; }
+.period-input-actions .btn-no { background: #f8bbd0; color: #880e4f; }
+.period-input-actions .btn-no:hover { background: #f48fb1; }
+.period-input-actions button:disabled { opacity: 0.45; cursor: not-allowed; }
+.period-input-status { margin-top: 12px; font-size: 13px; color: #777; }
+
+/* --- Water (ml) stepper --- */
+.water-stepper { display: flex; gap: 10px; align-items: stretch; margin-top: 8px; }
+.water-stepper button { border: none; border-radius: 14px; background: var(--primary-light); color: var(--primary); font-weight: 600; padding: 0 14px; cursor: pointer; white-space: nowrap; transition: 0.25s ease; }
+.water-stepper button:hover { background: var(--primary); color: white; }
+.water-stepper input { flex: 1; text-align: center; }

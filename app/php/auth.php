@@ -21,18 +21,28 @@ $fuseki = new Fuseki();
 function findUserByUsername(Fuseki $fuseki, string $username): ?array
 {
     $query = sparqlPrefixed("
-        SELECT ?u ?userID ?nama ?email ?username ?passwordHash WHERE {
+        SELECT ?u ?userID ?nama ?email ?username ?passwordHash ?peran WHERE {
             ?u a mon:user ;
                mon:username ?username .
             OPTIONAL { ?u mon:userID ?userID }
             OPTIONAL { ?u mon:nama ?nama }
             OPTIONAL { ?u mon:email ?email }
             OPTIONAL { ?u mon:passwordHash ?passwordHash }
+            OPTIONAL { ?u mon:peran ?peran }
             FILTER(LCASE(?username) = LCASE(" . sparqlString($username) . "))
         } LIMIT 1
     ");
     $rows = selectRows($fuseki->query($query));
     return $rows[0] ?? null;
+}
+
+function userCount(Fuseki $fuseki): int
+{
+    $result = $fuseki->query(sparqlPrefixed("
+        SELECT (COUNT(?u) AS ?c) WHERE { ?u a mon:user }
+    "));
+    $rows = selectRows($result);
+    return (int) ($rows[0]["c"] ?? 0);
 }
 
 function emailExists(Fuseki $fuseki, string $email): bool
@@ -70,6 +80,8 @@ if ($action === "register") {
 
     $userID = generateUserID();
     $hash = password_hash($password, PASSWORD_DEFAULT);
+    // First registered user becomes the admin; everyone else is a regular user.
+    $role = userCount($fuseki) === 0 ? "ADMIN" : "USER";
 
     $update = sparqlPrefixed("
         INSERT DATA {
@@ -79,6 +91,7 @@ if ($action === "register") {
                 mon:email " . sparqlString($email) . " ;
                 mon:username " . sparqlString($username) . " ;
                 mon:passwordHash " . sparqlString($hash) . " ;
+                mon:peran " . sparqlString($role) . " ;
                 mon:tanggalLahir " . sparqlString($tanggalLahir) . " .
         }
     ");
@@ -91,6 +104,7 @@ if ($action === "register") {
             "nama" => $nama,
             "username" => $username,
             "email" => $email,
+            "role" => $role,
         ],
     ]);
 }
@@ -115,6 +129,7 @@ if ($action === "login") {
             "nama" => $user["nama"] ?? "",
             "username" => $user["username"] ?? "",
             "email" => $user["email"] ?? "",
+            "role" => $user["peran"] ?? "USER",
         ],
     ]);
 }

@@ -1,4 +1,4 @@
-﻿const calendar = document.getElementById("calendar");
+const calendar = document.getElementById("calendar");
 const monthYear = document.getElementById("monthYear");
 const prevBtn = document.getElementById("prevMonth");
 const nextBtn = document.getElementById("nextMonth");
@@ -6,12 +6,17 @@ const todayBtn = document.getElementById("todayBtn");
 const notificationCount = document.getElementById("notificationCount");
 const saveNote = document.getElementById("saveNote");
 const saveSymptoms = document.getElementById("saveSymptoms");
-const moodInput = document.getElementById("mood");
 const waterInput = document.getElementById("water");
+const waterPlus = document.getElementById("waterPlus");
+const waterMinus = document.getElementById("waterMinus");
 const sleepInput = document.getElementById("sleep");
 const noteInput = document.getElementById("dailyNote");
 const noteList = document.getElementById("noteList");
 const symptomInputs = Array.from(document.querySelectorAll(".symptom-item input"));
+const periodYes = document.getElementById("periodYes");
+const periodNo = document.getElementById("periodNo");
+const periodStatus = document.getElementById("periodStatus");
+const selectedDateLabel = document.getElementById("selectedDateLabel");
 const summaryCycleDay = document.getElementById("summaryCycleDay");
 const summaryPhase = document.getElementById("summaryPhase");
 const summaryNextPeriod = document.getElementById("summaryNextPeriod");
@@ -23,97 +28,124 @@ const today = new Date();
 let currentMonth = today.getMonth();
 let currentYear = today.getFullYear();
 let selectedDate = formatDate(today);
-const defaultCycleHistory = [
-  { start: "2026-01-02", length: 28, period: 5, istihadho: ["2026-01-19", "2026-01-20"] },
-  { start: "2026-01-30", length: 29, period: 5 },
-  { start: "2026-02-28", length: 28, period: 5 },
-  { start: "2026-03-28", length: 27, period: 5, istihadho: ["2026-04-13"] },
-  { start: "2026-04-24", length: 28, period: 5 },
-  { start: "2026-05-22", length: 28, period: 5, istihadho: ["2026-06-08"] },
-];
 const currentUser = Session.requireLogin();
-let cycleHistory = defaultCycleHistory;
+// Real menstruation history loaded from the RDF store; each entry is
+// { start, end?, length, period, istihadho? }. No dummy data is seeded.
+let cycleHistory = [];
 let diary = {};
+
+// -------------------- date helpers --------------------
 function formatDate(value, month, day) {
   if (value instanceof Date) {
     return `${value.getFullYear()}-${String(value.getMonth() + 1).padStart(2, "0")}-${String(value.getDate()).padStart(2, "0")}`;
   }
   return `${value}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
+function parseISO(dateString) {
+  const [y, m, d] = dateString.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+function addDays(date, amount) {
+  const result = new Date(date);
+  result.setDate(result.getDate() + amount);
+  return result;
+}
+function daysBetween(from, to) {
+  return Math.round((parseISO(to) - parseISO(from)) / 86400000);
+}
+
+// -------------------- cycle statistics --------------------
+function sortedCycles() {
+  return cycleHistory.filter((c) => c.start).sort((a, b) => (a.start < b.start ? -1 : 1));
+}
 function averageCycle() {
-  const total = cycleHistory.reduce((sum, item) => sum + Number(item.length), 0);
-  return Math.round(total / cycleHistory.length);
+  const cs = sortedCycles();
+  const gaps = [];
+  for (let i = 1; i < cs.length; i += 1) gaps.push(daysBetween(cs[i - 1].start, cs[i].start));
+  if (gaps.length === 0) return 28;
+  return Math.round(gaps.reduce((sum, g) => sum + g, 0) / gaps.length);
 }
 function averagePeriod() {
-  const total = cycleHistory.reduce((sum, item) => sum + Number(item.period), 0);
-  return Math.round(total / cycleHistory.length);
+  const durations = sortedCycles()
+    .filter((c) => c.end || c.period)
+    .map((c) => (c.end ? daysBetween(c.start, c.end) + 1 : Number(c.period) || 5));
+  if (durations.length === 0) return 5;
+  return Math.round(durations.reduce((sum, d) => sum + d, 0) / durations.length);
 }
-function getLastPeriodDate() {
-  const last = cycleHistory[cycleHistory.length - 1];
-  return new Date(last.start);
+function ongoingStart() {
+  const cs = sortedCycles();
+  const last = cs[cs.length - 1];
+  return last && !last.end ? last.start : null;
 }
-function getIstihadhoDays() {
-  const last = cycleHistory[cycleHistory.length - 1];
-  return last.istihadho || [];
-}
-function getCycleInformation() {
-  const periodLength = averagePeriod();
-  const cycleLength = averageCycle();
-  const firstPeriod = getLastPeriodDate();
-  const periodDays = [];
-  const predictionDays = [];
-  const fertileDays = [];
-  const ovulationDays = [];
-  const istihadho = getIstihadhoDays();
-  let cycleStart = new Date(firstPeriod);
-  for (let cycleIndex = 0; cycleIndex < 4; cycleIndex += 1) {
-    for (let i = 0; i < periodLength; i += 1) {
-      const d = new Date(cycleStart);
-      d.setDate(d.getDate() + i);
-      periodDays.push(formatDate(d));
+
+// Build the coloured day sets from the recorded cycles + predictions.
+function computeCycleData() {
+  const cs = sortedCycles();
+  const periodDays = new Set();
+  const istihadhoDays = new Set();
+  const predictionDays = new Set();
+  const fertileDays = new Set();
+  const ovulationDays = new Set();
+  const avgCycle = averageCycle();
+  const avgPeriod = averagePeriod();
+  const todayStr = formatDate(today);
+
+  let prevEnd = null;
+  cs.forEach((cycle) => {
+    const start = cycle.start;
+    // Ongoing periods are coloured up to today so the streak keeps growing.
+    const end = cycle.end || (todayStr > start ? todayStr : start);
+    const duration = daysBetween(start, end) + 1;
+    // Minimum suci (clean interval) is 15 days; bleeding sooner is istihadhah.
+    const suciTooShort = prevEnd !== null && daysBetween(prevEnd, start) - 1 < 15;
+    for (let i = 0; i < duration; i += 1) {
+      const ds = formatDate(addDays(parseISO(start), i));
+      // Istihadhah: suci < 15 hari, atau haid berlangsung > 15 hari.
+      if (suciTooShort || i >= 15) istihadhoDays.add(ds);
+      else periodDays.add(ds);
     }
-    const ovulation = new Date(cycleStart);
-    ovulation.setDate(ovulation.getDate() + cycleLength - 14);
-    ovulationDays.push(formatDate(ovulation));
-    for (let i = -5; i <= 1; i += 1) {
-      const d = new Date(ovulation);
-      d.setDate(d.getDate() + i);
-      fertileDays.push(formatDate(d));
+    (cycle.istihadho || []).forEach((d) => istihadhoDays.add(d));
+    prevEnd = cycle.end || end;
+  });
+
+  if (cs.length > 0) {
+    let base = parseISO(cs[cs.length - 1].start);
+    for (let k = 0; k < 6; k += 1) {
+      const nextStart = addDays(base, avgCycle);
+      for (let i = 0; i < avgPeriod; i += 1) predictionDays.add(formatDate(addDays(nextStart, i)));
+      // Ovulasi = puncak masa subur (~14 hari sebelum haid berikutnya).
+      ovulationDays.add(formatDate(addDays(nextStart, -14)));
+      // Masa subur = 12-14 hari sebelum haid berikutnya.
+      for (let d = 12; d <= 14; d += 1) fertileDays.add(formatDate(addDays(nextStart, -d)));
+      base = nextStart;
     }
-    const nextPeriodStart = new Date(cycleStart);
-    nextPeriodStart.setDate(nextPeriodStart.getDate() + cycleLength);
-    for (let i = 0; i < periodLength; i += 1) {
-      const d = new Date(nextPeriodStart);
-      d.setDate(d.getDate() + i);
-      predictionDays.push(formatDate(d));
-    }
-    cycleStart = nextPeriodStart;
   }
-  return { periodDays, predictionDays, fertileDays, ovulationDays, istihadho };
+  return { periodDays, istihadhoDays, predictionDays, fertileDays, ovulationDays, avgCycle, avgPeriod };
 }
+
 function getCycleDay(dateString) {
-  const date = new Date(dateString);
-  const begin = getLastPeriodDate();
-  const diffDays = Math.round((date - begin) / (1000 * 60 * 60 * 24));
-  if (diffDays < 0) return null;
-  return (diffDays % averageCycle()) + 1;
+  const cs = sortedCycles();
+  if (cs.length === 0) return null;
+  const diff = daysBetween(cs[cs.length - 1].start, dateString);
+  if (diff < 0) return null;
+  return (diff % averageCycle()) + 1;
 }
 function getCyclePhase(dateString) {
-  const { periodDays, predictionDays, fertileDays, ovulationDays, istihadho } = getCycleInformation();
-  if (periodDays.includes(dateString)) return { name: "Masa Haid", description: "Fokus istirahat dan hidrasi cukup." };
-  if (istihadho.includes(dateString)) return { name: "Istihadho", description: "Perdarahan di luar siklus haid." };
-  if (ovulationDays.includes(dateString)) return { name: "Ovulasi", description: "Hari pelepasan sel telur." };
-  if (fertileDays.includes(dateString)) return { name: "Masa Subur", description: "Peluang hamil tinggi." };
-  if (predictionDays.includes(dateString)) return { name: "Prediksi Haid", description: "Perkiraan menstruasi berikutnya." };
+  const data = computeCycleData();
+  if (data.periodDays.has(dateString)) return { name: "Masa Haid", description: "Fokus istirahat dan hidrasi cukup." };
+  if (data.istihadhoDays.has(dateString)) return { name: "Istihadho", description: "Perdarahan di luar siklus haid." };
+  if (data.ovulationDays.has(dateString)) return { name: "Ovulasi", description: "Hari pelepasan sel telur." };
+  if (data.fertileDays.has(dateString)) return { name: "Masa Subur", description: "Peluang hamil tinggi." };
+  if (data.predictionDays.has(dateString)) return { name: "Prediksi Haid", description: "Perkiraan menstruasi berikutnya." };
   return { name: "Normal", description: "Tidak dalam fase khusus." };
 }
-function nextPrediction() {
-  const cycleLength = averageCycle();
-  const base = getLastPeriodDate();
-  const next = new Date(base);
-  next.setDate(next.getDate() + cycleLength);
-  return next;
+function nextPredictionDate() {
+  const cs = sortedCycles();
+  if (cs.length === 0) return null;
+  return addDays(parseISO(cs[cs.length - 1].start), averageCycle());
 }
+
+// -------------------- calendar rendering --------------------
 function renderCalendar(month, year) {
   calendar.innerHTML = "";
   monthYear.textContent = `${monthNames[month]} ${year}`;
@@ -150,7 +182,7 @@ function renderCalendar(month, year) {
   colorCalendar();
 }
 function colorCalendar() {
-  const cycleInfo = getCycleInformation();
+  const data = computeCycleData();
   document.querySelectorAll(".day").forEach((dayElement) => {
     if (dayElement.classList.contains("other-month")) return;
     const date = formatDate(
@@ -159,13 +191,15 @@ function colorCalendar() {
       Number(dayElement.dataset.date),
     );
     dayElement.classList.remove("period", "prediction", "fertile", "ovulation", "istihadho");
-    if (cycleInfo.periodDays.includes(date)) dayElement.classList.add("period");
-    if (cycleInfo.predictionDays.includes(date)) dayElement.classList.add("prediction");
-    if (cycleInfo.fertileDays.includes(date)) dayElement.classList.add("fertile");
-    if (cycleInfo.ovulationDays.includes(date)) dayElement.classList.add("ovulation");
-    if (cycleInfo.istihadho.includes(date)) dayElement.classList.add("istihadho");
+    if (data.periodDays.has(date)) dayElement.classList.add("period");
+    if (data.predictionDays.has(date)) dayElement.classList.add("prediction");
+    if (data.fertileDays.has(date)) dayElement.classList.add("fertile");
+    if (data.ovulationDays.has(date)) dayElement.classList.add("ovulation");
+    if (data.istihadhoDays.has(date)) dayElement.classList.add("istihadho");
   });
 }
+
+// -------------------- daily note (catatan harian) --------------------
 function renderHistory() {
   noteList.innerHTML = "";
   const entries = Object.keys(diary).sort((a, b) => (a < b ? 1 : -1));
@@ -177,14 +211,21 @@ function renderHistory() {
     const item = document.createElement("div");
     item.className = "history-item";
     const entry = diary[date];
-    item.innerHTML = `\n      <h4>${date}</h4>\n      <p>${entry.note || "-"}</p>\n      <small>😊 ${entry.mood || "-"} | 💧 ${entry.water || 0} Gelas | 😴 ${entry.sleep || 0} Jam</small>\n      <div class="history-actions">\n        <button type="button" data-action="edit" data-date="${date}">Edit</button>\n        <button type="button" data-action="delete" data-date="${date}">Hapus</button>\n      </div>\n    `;
+    item.innerHTML = `
+      <h4>${date}</h4>
+      <p>${entry.note || "-"}</p>
+      <small>💧 ${entry.water || 0} ml | 😴 ${entry.sleep || 0} jam</small>
+      <div class="history-actions">
+        <button type="button" data-action="edit" data-date="${date}">Edit</button>
+        <button type="button" data-action="delete" data-date="${date}">Hapus</button>
+      </div>
+    `;
     noteList.appendChild(item);
   });
 }
 function loadDiary(dateString) {
   const entry = diary[dateString] || {};
-  moodInput.value = entry.mood || "";
-  waterInput.value = entry.water || "";
+  waterInput.value = entry.water || 0;
   sleepInput.value = entry.sleep || "";
   noteInput.value = entry.note || "";
   symptomInputs.forEach((slider) => {
@@ -194,33 +235,35 @@ function loadDiary(dateString) {
     updateSymptomLabel(slider);
   });
   selectedDate = dateString;
+  if (selectedDateLabel) selectedDateLabel.textContent = dateString;
   document.querySelectorAll(".day").forEach((item) => {
     item.classList.toggle("selected", item.dataset.date && formatDate(Number(item.dataset.year), Number(item.dataset.month) - 1, Number(item.dataset.date)) === dateString);
   });
   updateSummary();
 }
-function saveDiary() {
-  if (!selectedDate) selectedDate = formatDate(today);
-  const entry = {
-    mood: moodInput.value,
+function buildEntry() {
+  return {
     water: waterInput.value,
     sleep: sleepInput.value,
     note: noteInput.value,
     symptoms: getSymptoms(),
     savedAt: new Date().toISOString(),
   };
+}
+// "Simpan Catatan" persists the day's diary + symptoms together.
+function saveDiary() {
+  if (!selectedDate) selectedDate = formatDate(today);
+  const entry = buildEntry();
   diary[selectedDate] = entry;
   renderHistory();
   persistDiary(selectedDate, entry)
     .then(() => showToast("Catatan harian berhasil disimpan."))
     .catch((error) => showToast(`Gagal menyimpan: ${error.message}`));
 }
-
 function persistDiary(date, entry) {
   return SobatAPI.saveDiary({
     userID: currentUser.userID,
     date,
-    mood: entry.mood,
     water: entry.water,
     sleep: entry.sleep,
     note: entry.note,
@@ -234,20 +277,48 @@ function updateSymptomLabel(slider) {
   const label = slider.nextElementSibling;
   if (!label) return;
   const value = Number(slider.value);
-  const text = value === 0 ? "Tidak Ada" : value <= 2 ? "Ringan" : value <= 4 ? "Sedang" : "Berat";
-  label.textContent = text;
+  label.textContent = value === 0 ? "Tidak Ada" : value <= 2 ? "Ringan" : value <= 4 ? "Sedang" : "Berat";
 }
+
+// -------------------- summary + period input --------------------
 function updateSummary() {
   const cycleDay = getCycleDay(selectedDate) || getCycleDay(formatDate(today));
   const phase = getCyclePhase(selectedDate);
-  const next = nextPrediction();
+  const next = nextPredictionDate();
   summaryCycleDay.textContent = cycleDay ? `Hari ke-${cycleDay}` : "-";
   summaryPhase.textContent = phase.name;
   summaryStatus.textContent = phase.description;
-  summaryNextPeriod.textContent = next.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  summaryNextPeriod.textContent = next
+    ? next.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
+    : "-";
   averageCycleLabel.textContent = `${averageCycle()} hari`;
   averagePeriodLabel.textContent = `${averagePeriod()} hari`;
 }
+function updatePeriodStatus() {
+  const os = ongoingStart();
+  if (os) {
+    periodStatus.textContent = `Haid berlangsung sejak ${os}. Pilih tanggal selesai lalu klik "Tidak".`;
+    periodYes.disabled = true;
+    periodNo.disabled = false;
+  } else {
+    periodStatus.textContent = 'Belum ada haid berlangsung. Pilih tanggal mulai lalu klik "Ya".';
+    periodYes.disabled = false;
+    periodNo.disabled = true;
+  }
+}
+async function refreshCycles() {
+  try {
+    const response = await SobatAPI.getCycles(currentUser.userID);
+    cycleHistory = response.cycles || [];
+  } catch (error) {
+    showToast(`Gagal memuat siklus: ${error.message}`);
+  }
+  renderCalendar(currentMonth, currentYear);
+  updateSummary();
+  updatePeriodStatus();
+  alertPrediction();
+}
+
 function showToast(message) {
   const toast = document.createElement("div");
   toast.className = "toast";
@@ -276,20 +347,23 @@ function handleHistoryClick(event) {
   }
 }
 function alertPrediction() {
-  const dateToday = new Date();
-  const next = nextPrediction();
-  const diffDays = Math.ceil((next - dateToday) / (1000 * 60 * 60 * 24));
+  const next = nextPredictionDate();
   let count = 0;
-  if (diffDays === 3) {
-    showToast("🌸 Prediksi haid akan dimulai dalam 3 hari.");
-    count = 1;
-  }
-  if (diffDays === 0) {
-    showToast("🩸 Hari ini diprediksi haid dimulai.");
-    count = 1;
+  if (next) {
+    const diffDays = Math.ceil((next - new Date()) / 86400000);
+    if (diffDays === 3) {
+      showToast("🌸 Prediksi haid akan dimulai dalam 3 hari.");
+      count = 1;
+    }
+    if (diffDays === 0) {
+      showToast("🩸 Hari ini diprediksi haid dimulai.");
+      count = 1;
+    }
   }
   notificationCount.textContent = count;
 }
+
+// -------------------- event wiring --------------------
 calendar.addEventListener("click", (event) => {
   const day = event.target.closest(".day");
   if (!day || day.classList.contains("other-month")) return;
@@ -313,12 +387,36 @@ todayBtn.addEventListener("click", () => {
   renderCalendar(currentMonth, currentYear);
   loadDiary(selectedDate);
 });
+periodYes.addEventListener("click", async () => {
+  const date = selectedDate || formatDate(today);
+  try {
+    await SobatAPI.startPeriod(currentUser.userID, date);
+    showToast(`Haid dimulai ${date}.`);
+    await refreshCycles();
+  } catch (error) {
+    showToast(error.message);
+  }
+});
+periodNo.addEventListener("click", async () => {
+  const date = selectedDate || formatDate(today);
+  try {
+    const result = await SobatAPI.endPeriod(currentUser.userID, date);
+    showToast(`Haid selesai — ${result.period} hari.`);
+    await refreshCycles();
+  } catch (error) {
+    showToast(error.message);
+  }
+});
+function stepWater(delta) {
+  const current = Number(waterInput.value) || 0;
+  waterInput.value = Math.max(0, current + delta);
+}
+waterPlus.addEventListener("click", () => stepWater(100));
+waterMinus.addEventListener("click", () => stepWater(-100));
 saveNote.addEventListener("click", (event) => { event.preventDefault(); saveDiary(); });
 saveSymptoms.addEventListener("click", () => {
   if (!selectedDate) selectedDate = formatDate(today);
-  const entry = diary[selectedDate] || {};
-  entry.symptoms = getSymptoms();
-  entry.savedAt = new Date().toISOString();
+  const entry = buildEntry();
   diary[selectedDate] = entry;
   renderHistory();
   persistDiary(selectedDate, entry)
@@ -328,24 +426,15 @@ saveSymptoms.addEventListener("click", () => {
 symptomInputs.forEach((slider) => { slider.addEventListener("input", () => updateSymptomLabel(slider)); updateSymptomLabel(slider); });
 noteList.addEventListener("click", handleHistoryClick);
 
-// Load cycle history + diary from the RDF store, then render.
+// -------------------- init --------------------
 async function init() {
   if (!currentUser) return;
   try {
     const cyclesResponse = await SobatAPI.getCycles(currentUser.userID);
-    if (cyclesResponse.cycles && cyclesResponse.cycles.length > 0) {
-      cycleHistory = cyclesResponse.cycles;
-    } else {
-      // Seed the default history for a new user so predictions work.
-      for (const cycle of defaultCycleHistory) {
-        await SobatAPI.addCycle({ userID: currentUser.userID, ...cycle });
-      }
-      cycleHistory = defaultCycleHistory;
-    }
+    cycleHistory = cyclesResponse.cycles || [];
   } catch (error) {
     showToast(`Gagal memuat siklus: ${error.message}`);
   }
-
   try {
     const diaryResponse = await SobatAPI.getDiary(currentUser.userID);
     diary = diaryResponse.diary && !Array.isArray(diaryResponse.diary) ? diaryResponse.diary : {};
@@ -357,6 +446,7 @@ async function init() {
   loadDiary(selectedDate);
   renderHistory();
   updateSummary();
+  updatePeriodStatus();
   alertPrediction();
 }
 
