@@ -1,0 +1,345 @@
+﻿<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalender Monitoring Haid</title>
+    <link rel="stylesheet" href="css/kalender.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-droplet"></i>
+        <div>
+          <h2>MonitorHaid</h2>
+          <span>Monitoring Siklus</span>
+        </div>
+      </div>
+      <div class="profile">
+        <img src="assets/profile.png" alt="Profile" />
+        <h3>Lala Marwiyah</h3>
+        <p>Premium Member</p>
+      </div>
+      <ul class="menu">
+        <li>
+          <a href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a href="profile.html">
+            <i class="fa-solid fa-user"></i>
+            Profil
+          </a>
+        </li>
+        <li class="active">
+          <a href="kalender.html">
+            <i class="fa-solid fa-calendar-days"></i>
+            Kalender
+          </a>
+        </li>
+        <li>
+          <a href="artikel.html">
+            <i class="fa-solid fa-book-open"></i>
+            Artikel
+          </a>
+        </li>
+        <li>
+          <a href="setting.html">
+            <i class="fa-solid fa-gear"></i>
+            Pengaturan
+          </a>
+        </li>
+        <li>
+          <a href="index.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+          </a>
+        </li>
+      </ul>
+    </aside>
+    <main class="content">
+      <header>
+        <div>
+          <h1>
+            <i class="fa-solid fa-calendar-heart"></i> Kalender Monitoring Haid
+          </h1>
+          <p>Pantau siklus menstruasi dan kesehatanmu setiap hari.</p>
+        </div>
+        <div class="header-right">
+          <button class="today-btn" id="todayBtn">
+            <i class="fa-solid fa-calendar-check"></i> Hari Ini
+          </button>
+          <div class="notification" id="notificationBtn">
+            <i class="fa-solid fa-bell"></i>
+            <span id="notificationCount">0</span>
+          </div>
+          <div class="user">
+            <img src="assets/profile.png" alt="User" />
+            <div>
+              <h4>Lala Marwiyah</h4>
+              <small>Premium Member</small>
+            </div>
+          </div>
+        </div>
+      </header>
+      <section class="calendar-layout">
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <button id="prevMonth">
+              <i class="fa-solid fa-angle-left"></i>
+            </button>
+            <h2 id="monthYear">Mei 2026</h2>
+            <button id="nextMonth">
+              <i class="fa-solid fa-angle-right"></i>
+            </button>
+          </div>
+          <div class="weekdays">
+            <div>Sen</div>
+            <div>Sel</div>
+            <div>Rab</div>
+            <div>Kam</div>
+            <div>Jum</div>
+            <div>Sab</div>
+            <div>Min</div>
+          </div>
+          <div class="calendar" id="calendar"></div>
+          <div class="legend">
+            <div><span class="dot period"></span> Masa Haid</div>
+            <div><span class="dot prediction"></span> Prediksi Haid</div>
+            <div><span class="dot ovulation"></span> Ovulasi</div>
+            <div><span class="dot fertile"></span> Masa Subur</div>
+            <div><span class="dot istihadho"></span> Istihadho</div>
+          </div>
+        </div>
+        <div class="summary-card">
+          <h2>Ringkasan Siklus</h2>
+          <div class="summary-item">
+            <i class="fa-solid fa-droplet"></i>
+            <div>
+              <h3 id="summaryCycleDay">Hari ke-1</h3>
+              <p>dari siklus</p>
+            </div>
+          </div>
+          <div class="summary-item">
+            <i class="fa-solid fa-seedling"></i>
+            <div>
+              <h3 id="summaryPhase">Normal</h3>
+              <p>Fase saat ini</p>
+            </div>
+          </div>
+          <div class="summary-item">
+            <i class="fa-solid fa-calendar-heart"></i>
+            <div>
+              <h3 id="summaryNextPeriod">-</h3>
+              <p>Prediksi haid berikutnya</p>
+            </div>
+          </div>
+          <div class="summary-item">
+            <i class="fa-solid fa-heart"></i>
+            <div>
+              <h3 id="summaryStatus">Siap dipantau</h3>
+              <p>Status kesehatan</p>
+            </div>
+          </div>
+          <div class="summary-stats">
+            <div>
+              <span>Rata-rata Siklus</span
+              ><strong id="averageCycle">28 hari</strong>
+            </div>
+            <div>
+              <span>Rata-rata Durasi Haid</span
+              ><strong id="averagePeriod">5 hari</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bottom-layout">
+        <div class="symptom-card">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-heart-pulse"></i> Gejala Hari Ini</h2>
+            <button id="saveSymptoms">Simpan Gejala</button>
+          </div>
+          <div class="symptom-grid">
+            <div class="symptom-item">
+              <img src="assets/gejala/nyeri-perut.png" alt="Nyeri Perut" />
+              <h4>Nyeri Perut</h4>
+              <input
+                type="range"
+                min="0"
+                max="5"
+                value="0"
+                data-name="Nyeri Perut"
+              />
+              <small>Tidak Ada</small>
+            </div>
+            <div class="symptom-item">
+              <img
+                src="assets/gejala/nyeri-pinggang.png"
+                alt="Nyeri Pinggang"
+              />
+              <h4>Nyeri Pinggang</h4>
+              <input
+                type="range"
+                min="0"
+                max="5"
+                value="0"
+                data-name="Nyeri Pinggang"
+              />
+              <small>Tidak Ada</small>
+            </div>
+            <div class="symptom-item">
+              <img src="assets/gejala/sakit-kepala.png" alt="Sakit Kepala" />
+              <h4>Sakit Kepala</h4>
+              <input
+                type="range"
+                min="0"
+                max="5"
+                value="0"
+                data-name="Sakit Kepala"
+              />
+              <small>Tidak Ada</small>
+            </div>
+            <div class="symptom-item">
+              <img src="assets/gejala/payudara.png" alt="Payudara Sensitif" />
+              <h4>Payudara Sensitif</h4>
+              <input
+                type="range"
+                min="0"
+                max="5"
+                value="0"
+                data-name="Payudara Sensitif"
+              />
+              <small>Tidak Ada</small>
+            </div>
+            <div class="symptom-item">
+              <img src="assets/gejala/kembung.png" alt="Kembung" />
+              <h4>Kembung</h4>
+              <input
+                type="range"
+                min="0"
+                max="5"
+                value="0"
+                data-name="Kembung"
+              />
+              <small>Tidak Ada</small>
+            </div>
+            <div class="symptom-item">
+              <img src="assets/gejala/lelah.png" alt="Mudah Lelah" />
+              <h4>Mudah Lelah</h4>
+              <input
+                type="range"
+                min="0"
+                max="5"
+                value="0"
+                data-name="Mudah Lelah"
+              />
+              <small>Tidak Ada</small>
+            </div>
+            <div class="symptom-item">
+              <img src="assets/gejala/mood.png" alt="Perubahan Mood" />
+              <h4>Perubahan Mood</h4>
+              <input
+                type="range"
+                min="0"
+                max="5"
+                value="0"
+                data-name="Perubahan Mood"
+              />
+              <small>Stabil</small>
+            </div>
+          </div>
+        </div>
+        <div class="note-card">
+          <div class="card-header">
+            <h2><i class="fa-solid fa-book"></i> Catatan Harian</h2>
+          </div>
+          <div class="note-inputs">
+            <label>
+              Mood
+              <select id="mood">
+                <option value="">Pilih Mood</option>
+                <option value="😊 Bahagia">😊 Bahagia</option>
+                <option value="😐 Biasa">😐 Biasa</option>
+                <option value="😢 Sedih">😢 Sedih</option>
+                <option value="😡 Emosi">😡 Emosi</option>
+              </select>
+            </label>
+            <label>
+              Air Minum (gelas)
+              <input type="number" id="water" min="0" placeholder="0" />
+            </label>
+            <label>
+              Jam Tidur
+              <input type="number" id="sleep" min="0" placeholder="0" />
+            </label>
+            <label>
+              Catatan
+              <textarea
+                id="dailyNote"
+                placeholder="Tuliskan kondisi hari ini..."
+              ></textarea>
+            </label>
+            <button id="saveNote">Simpan Catatan</button>
+          </div>
+          <div class="history-note">
+            <h3>Riwayat Catatan</h3>
+            <div id="noteList"></div>
+          </div>
+        </div>
+      </section>
+      <section class="legend-card">
+        <h2>
+          <i class="fa-solid fa-circle-info"></i> Keterangan Warna Kalender
+        </h2>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="dot period"></span>
+            <div>
+              <h4>Masa Haid</h4>
+              <p>Hari menstruasi berlangsung.</p>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="dot prediction"></span>
+            <div>
+              <h4>Prediksi Haid</h4>
+              <p>Perkiraan siklus berikutnya.</p>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="dot fertile"></span>
+            <div>
+              <h4>Masa Subur</h4>
+              <p>Peluang kehamilan tinggi.</p>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="dot ovulation"></span>
+            <div>
+              <h4>Ovulasi</h4>
+              <p>Hari pelepasan sel telur.</p>
+            </div>
+          </div>
+          <div class="legend-item">
+            <span class="dot istihadho"></span>
+            <div>
+              <h4>Istihadho</h4>
+              <p>Perdarahan di luar siklus utama.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="kalender.js"></script>
+  </body>
+</html>
