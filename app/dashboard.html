@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard | Monitoring Haid</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/dashboard.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- =========================
+            SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-droplet"></i>
+
+        <h2>MonitorHaid</h2>
+      </div>
+
+      <div class="profile">
+        <img src="assets/profile.png" alt="Profile" />
+
+        <h3>Lala Marwiyah</h3>
+
+        <p>Pengguna</p>
+      </div>
+
+      <ul class="menu">
+        <li class="active">
+          <a href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+          </a>
+        </li>
+
+        <li>
+          <a href="profile.html">
+            <i class="fa-solid fa-user"></i>
+
+            Profil
+          </a>
+        </li>
+
+        <li>
+          <a href="kalender.html">
+            <i class="fa-solid fa-calendar-days"></i>
+
+            Kalender
+          </a>
+        </li>
+
+        <li>
+          <a href="artikel.html">
+            <i class="fa-solid fa-book-open"></i>
+
+            Artikel
+          </a>
+        </li>
+
+        <li>
+          <a href="setting.html">
+            <i class="fa-solid fa-gear"></i>
+
+            Setting
+          </a>
+        </li>
+
+        <li>
+          <a href="logout.html">
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- =========================
+            MAIN CONTENT
+    ========================== -->
+
+    <main class="main-content">
+      <!-- Header -->
+
+      <header>
+        <div>
+          <h1>Selamat Datang 👋</h1>
+
+          <p>Monitoring kesehatan reproduksi Anda setiap hari.</p>
+        </div>
+
+        <div class="notification">
+          <i class="fa-regular fa-bell"></i>
+        </div>
+      </header>
+
+      <!-- Ringkasan -->
+
+      <section class="cards">
+        <div class="card">
+          <i class="fa-solid fa-droplet"></i>
+
+          <h3>History Haid</h3>
+
+          <h2>5 Hari</h2>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-calendar-check"></i>
+
+          <h3>Prediksi Haid</h3>
+
+          <h2>12 Juli</h2>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-seedling"></i>
+
+          <h3>Ovulasi</h3>
+
+          <h2>80%</h2>
+        </div>
+
+        <div class="card">
+          <i class="fa-solid fa-arrows-rotate"></i>
+
+          <h3>Siklus</h3>
+
+          <h2>28 Hari</h2>
+        </div>
+      </section>
+
+      <!-- Content -->
+
+      <section class="dashboard">
+        <!-- Profil -->
+
+        <div class="box profile-box">
+          <h2>Profil Pengguna</h2>
+
+          <img src="assets/profile.png" />
+
+          <p><strong>Nama :</strong> Lala Marwiyah</p>
+
+          <p><strong>Usia :</strong> 21 Tahun</p>
+
+          <p><strong>Siklus :</strong> 28 Hari</p>
+
+          <button>Edit Profil</button>
+        </div>
+
+        <!-- Artikel -->
+
+        <div class="box article-box">
+          <h2>Artikel Harian</h2>
+
+          <img src="assets/article.jpg" />
+
+          <h3>Tips Menjaga Kesehatan Saat Menstruasi</h3>
+
+          <p>
+            Pelajari cara menjaga kesehatan tubuh selama menstruasi agar tetap
+            nyaman beraktivitas.
+          </p>
+
+          <button>Baca Selengkapnya</button>
+        </div>
+
+        <!-- History -->
+
+        <div class="box history-box">
+          <h2>History Haid</h2>
+
+          <ul>
+            <li>Januari : 5 Hari</li>
+
+            <li>Februari : 5 Hari</li>
+
+            <li>Maret : 6 Hari</li>
+
+            <li>April : 5 Hari</li>
+
+            <li>Mei : 5 Hari</li>
+          </ul>
+        </div>
+
+        <!-- Diagram -->
+
+        <div class="box chart-box">
+          <h2>Diagram Siklus Haid</h2>
+
+          <canvas id="cycleChart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <!-- Chart JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="api.js"></script>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
